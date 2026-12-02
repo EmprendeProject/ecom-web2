@@ -44,9 +44,6 @@ function App() {
   const targetDate = useMemo(() => getNextSeptemberTarget(), [])
   const targetYear = targetDate.getFullYear()
   const [timeLeft, setTimeLeft] = useState(() => calculateTimeLeft(targetDate))
-  const [showNotify, setShowNotify] = useState(false)
-  const [email, setEmail] = useState('')
-  const [submitted, setSubmitted] = useState(false)
   const [pointer, setPointer] = useState({ x: 50, y: 50 })
 
   useEffect(() => {
@@ -61,13 +58,6 @@ function App() {
     const x = ((event.clientX - rect.left) / rect.width) * 100
     const y = ((event.clientY - rect.top) / rect.height) * 100
     setPointer({ x, y })
-  }
-
-  function handleSubmit(event) {
-    event.preventDefault()
-    if (!email.trim()) return
-    setSubmitted(true)
-    setEmail('')
   }
 
   return (
@@ -143,49 +133,6 @@ function App() {
             <span className="countdown-label">SEG</span>
           </div>
         </section>
-
-        {/* Hairline outline pill CTA inspired by the "DESLIZA →" pill in the reference */}
-        <div className="cta-zone">
-          {!showNotify && !submitted && (
-            <button
-              type="button"
-              className="outline-pill-btn"
-              onClick={() => setShowNotify(true)}
-            >
-              <span>AVÍSAME AL LANZAR</span>
-              <span className="pill-arrow" aria-hidden="true">
-                ⟶
-              </span>
-            </button>
-          )}
-
-          {showNotify && !submitted && (
-            <form className="notify-form" onSubmit={handleSubmit}>
-              <input
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="tu@correo.com"
-                aria-label="Tu correo electrónico"
-                className="notify-input"
-                autoFocus
-              />
-              <button type="submit" className="notify-submit">
-                ANOTARME ⟶
-              </button>
-            </form>
-          )}
-
-          {submitted && (
-            <p className="notify-confirmed" role="status">
-              <span className="confirmed-check" aria-hidden="true">
-                ✦
-              </span>
-              ¡Anotado! Te avisaremos apenas abramos en septiembre.
-            </p>
-          )}
-        </div>
       </main>
 
       {/* Bottom edge repeating micro-marquee inspired by the lower edge of the reference */}
