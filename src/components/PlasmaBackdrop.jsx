@@ -1,6 +1,6 @@
-export function PlasmaBackdrop() {
+export function PlasmaBackdrop({ stage = 'intro' }) {
   return (
-    <div className="plasma-backdrop" aria-hidden="true">
+    <div className={`plasma-backdrop stage-bg-${stage}`} aria-hidden="true">
       {/* Subtle central volumetric depth & event stage light shafts */}
       <div className="ambient-stage-glow" />
       <div className="ambient-rays" />
@@ -39,14 +39,11 @@ export function PlasmaBackdrop() {
           </filter>
         </defs>
 
-        {/* Saturated electric purple fill above the sweeping ridge */}
         <path
           d="M-60 -20 H1500 V155 C1220 225, 910 218, 560 158 C310 115, 110 95, -60 140 Z"
           fill="url(#top-violet-wash)"
           filter="url(#wave-bloom-mid)"
         />
-
-        {/* Wide electric violet aura spilling downward into the dark core */}
         <path
           d="M-40 132 C230 92, 510 198, 860 202 C1120 205, 1300 172, 1480 135"
           stroke="#9333ea"
@@ -55,8 +52,6 @@ export function PlasmaBackdrop() {
           opacity="0.72"
           filter="url(#wave-bloom-wide)"
         />
-
-        {/* Mid lavender plasma haze */}
         <path
           d="M-40 132 C230 92, 510 198, 860 202 C1120 205, 1300 172, 1480 135"
           stroke="#d8b4fe"
@@ -65,8 +60,6 @@ export function PlasmaBackdrop() {
           opacity="0.78"
           filter="url(#wave-bloom-mid)"
         />
-
-        {/* Tight radiant neon halo */}
         <path
           d="M-40 132 C230 92, 510 198, 860 202 C1120 205, 1300 172, 1480 135"
           stroke="url(#top-beam-grad)"
@@ -75,8 +68,6 @@ export function PlasmaBackdrop() {
           opacity="0.92"
           filter="url(#wave-bloom-tight)"
         />
-
-        {/* Razor-sharp white plasma core filament */}
         <path
           d="M-40 132 C230 92, 510 198, 860 202 C1120 205, 1300 172, 1480 135"
           stroke="#ffffff"
@@ -120,14 +111,11 @@ export function PlasmaBackdrop() {
           </filter>
         </defs>
 
-        {/* Saturated electric purple fill below the sweeping ridge */}
         <path
           d="M-60 225 C220 148, 560 155, 920 220 C1160 264, 1340 245, 1500 185 V380 H-60 Z"
           fill="url(#bottom-violet-wash)"
           filter="url(#bwave-bloom-mid)"
         />
-
-        {/* Wide electric violet glow spilling upward */}
         <path
           d="M-40 228 C250 152, 570 156, 930 224 C1165 268, 1335 244, 1480 188"
           stroke="#8b2cf5"
@@ -136,8 +124,6 @@ export function PlasmaBackdrop() {
           opacity="0.76"
           filter="url(#bwave-bloom-wide)"
         />
-
-        {/* Mid lavender haze */}
         <path
           d="M-40 228 C250 152, 570 156, 930 224 C1165 268, 1335 244, 1480 188"
           stroke="#e9d5ff"
@@ -146,8 +132,6 @@ export function PlasmaBackdrop() {
           opacity="0.82"
           filter="url(#bwave-bloom-mid)"
         />
-
-        {/* Tight white-lavender neon halo */}
         <path
           d="M-40 228 C250 152, 570 156, 930 224 C1165 268, 1335 244, 1480 188"
           stroke="url(#bottom-beam-grad)"
@@ -156,8 +140,6 @@ export function PlasmaBackdrop() {
           opacity="0.94"
           filter="url(#bwave-bloom-tight)"
         />
-
-        {/* Crisp luminous white plasma filament */}
         <path
           d="M-40 228 C250 152, 570 156, 930 224 C1165 268, 1335 244, 1480 188"
           stroke="#ffffff"

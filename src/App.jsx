@@ -1,57 +1,38 @@
-import { useEffect, useMemo, useState } from 'react'
-import { EcomLogo } from './components/EcomLogo'
+import { useCallback, useEffect, useState } from 'react'
+import { IntroHeroStage } from './components/IntroHeroStage'
 import { PlasmaBackdrop } from './components/PlasmaBackdrop'
+import { QualificationFormStage } from './components/QualificationFormStage'
+import { ThankYouStage } from './components/ThankYouStage'
+import { VideoStage } from './components/VideoStage'
 import './App.css'
 
-function getNextSeptemberTarget() {
-  const now = new Date()
-  const currentYear = now.getFullYear()
-  // Target September 1st at 00:00 local time of the next upcoming September
-  let target = new Date(currentYear, 8, 1, 0, 0, 0)
-  if (now >= target) {
-    target = new Date(currentYear + 1, 8, 1, 0, 0, 0)
-  }
-  return target
-}
-
-function calculateTimeLeft(targetDate) {
-  const diff = Math.max(0, targetDate.getTime() - Date.now())
-  const days = Math.floor(diff / (1000 * 60 * 60 * 24))
-  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24)
-  const minutes = Math.floor((diff / (1000 * 60)) % 60)
-  const seconds = Math.floor((diff / 1000) % 60)
-
-  return {
-    days: String(days).padStart(2, '0'),
-    hours: String(hours).padStart(2, '0'),
-    minutes: String(minutes).padStart(2, '0'),
-    seconds: String(seconds).padStart(2, '0'),
-  }
-}
+const JOURNEY_STEPS = [
+  { id: 'intro', num: '01', label: 'INICIO' },
+  { id: 'video', num: '02', label: 'ECOM 2026' },
+  { id: 'form', num: '03', label: 'PERFIL' },
+  { id: 'thanks', num: '04', label: 'ACCESO' },
+]
 
 const TICKER_ITEMS = [
   'EDICIÓN 2027',
   'ECOM 2027',
-  'NOS VEMOS EN SEPTIEMBRE',
   'EL EVENTO MÁS GRANDE DE ECOMMERCE EN VZLA',
+  'PRE-ACCESO PRIORITARIO',
   'EDICIÓN 2027',
   'ECOM 2027',
-  'NOS VEMOS EN SEPTIEMBRE',
   'EL EVENTO MÁS GRANDE DE ECOMMERCE EN VZLA',
+  'PRE-ACCESO PRIORITARIO',
 ]
 
 function App() {
-  const targetDate = useMemo(() => getNextSeptemberTarget(), [])
-  const targetYear = targetDate.getFullYear()
-  const [timeLeft, setTimeLeft] = useState(() => calculateTimeLeft(targetDate))
-  const [pointer, setPointer] = useState({ x: 50, y: 50 })
+  const [stage, setStage] = useState('intro')
+  const [submission, setSubmission] = useState(null)
+  const [introKey, setIntroKey] = useState(0)
+  const [pointer, setPointer] = useState({ x: 50, y: 45 })
 
   useEffect(() => {
-    const timer = window.setInterval(() => {
-      setTimeLeft(calculateTimeLeft(targetDate))
-    }, 1000)
-    return () => window.clearInterval(timer)
-  }, [targetDate])
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }, [stage])
 
   function handlePointerMove(event) {
     const rect = event.currentTarget.getBoundingClientRect()
@@ -60,82 +41,82 @@ function App() {
     setPointer({ x, y })
   }
 
+  const goToVideo = useCallback(() => setStage('video'), [])
+  const goToForm = useCallback(() => setStage('form'), [])
+  const goToIntro = useCallback(() => setStage('intro'), [])
+
+  const handleFormComplete = useCallback((data) => {
+    setSubmission(data)
+    setStage('thanks')
+  }, [])
+
+  const handleRestart = useCallback(() => {
+    setSubmission(null)
+    setIntroKey((k) => k + 1)
+    setStage('intro')
+  }, [])
+
+  const activeIndex = JOURNEY_STEPS.findIndex((item) => item.id === stage)
+
   return (
     <div
-      className="ecom-shell"
+      className={`ecom-shell stage-${stage}`}
       onPointerMove={handlePointerMove}
       style={{
         '--pointer-x': `${pointer.x}%`,
         '--pointer-y': `${pointer.y}%`,
       }}
     >
-      <PlasmaBackdrop />
+      <PlasmaBackdrop stage={stage} />
 
-      {/* Top micro-header directly inspired by the reference visual */}
+      {/* Top micro-header + subtle 4-step journey progress */}
       <header className="top-bar">
         <p className="top-eyebrow">EL EVENTO MÁS GRANDE DE ECOMMERCE EN VZLA</p>
+
+        <nav className="journey-rail" aria-label="Progreso de la experiencia">
+          {JOURNEY_STEPS.map((item, idx) => {
+            const isActive = idx === activeIndex
+            const isCompleted = idx < activeIndex
+            return (
+              <div
+                key={item.id}
+                className={`rail-node ${isActive ? 'is-active' : ''} ${isCompleted ? 'is-done' : ''}`}
+              >
+                <span className="rail-num">{item.num}</span>
+                <span className="rail-label">{item.label}</span>
+              </div>
+            )
+          })}
+        </nav>
       </header>
 
-      {/* Main focal centerpiece */}
-      <main className="hero-stage">
-        <div className="brand-lockup">
-          <EcomLogo className="brand-logo" />
-        </div>
+      {/* Main interactive stage container */}
+      <main className="experience-main">
+        {stage === 'intro' && (
+          <IntroHeroStage key={introKey} onStart={goToVideo} />
+        )}
 
-        <div className="status-pill" role="status">
-          <span className="status-dot" aria-hidden="true" />
-          <span>PRÓXIMAMENTE · EDICIÓN {targetYear}</span>
-        </div>
+        {stage === 'video' && (
+          <VideoStage onComplete={goToForm} onBack={goToIntro} />
+        )}
 
-        <h1 className="hero-headline" aria-label="¡Página en construcción! Nos vemos en septiembre">
-          <span className="headline-kicker">¡Página en</span>
-          <span className="headline-display">CONSTRUCCIÓN!</span>
-          <span className="headline-subrow">
-            <span className="headline-subtext">Nos vemos en</span>
-            <span className="foil-sticker">
-              <span className="foil-sticker-shine" aria-hidden="true" />
-              <span className="foil-sticker-peel" aria-hidden="true" />
-              <span className="foil-sticker-text">(septiembre)</span>
-            </span>
-          </span>
-        </h1>
+        {stage === 'form' && (
+          <QualificationFormStage
+            onComplete={handleFormComplete}
+            onBackToVideo={goToVideo}
+          />
+        )}
 
-        <p className="hero-copy">
-          Estamos preparando una nueva experiencia digital para la próxima edición de eCOM.
-          Muy pronto abriremos puertas.
-        </p>
-
-        {/* Minimalist countdown */}
-        <section className="countdown" aria-label={`Cuenta regresiva a septiembre ${targetYear}`}>
-          <div className="countdown-item">
-            <span className="countdown-value">{timeLeft.days}</span>
-            <span className="countdown-label">DÍAS</span>
-          </div>
-          <span className="countdown-sep" aria-hidden="true">
-            :
-          </span>
-          <div className="countdown-item">
-            <span className="countdown-value">{timeLeft.hours}</span>
-            <span className="countdown-label">HORAS</span>
-          </div>
-          <span className="countdown-sep" aria-hidden="true">
-            :
-          </span>
-          <div className="countdown-item">
-            <span className="countdown-value">{timeLeft.minutes}</span>
-            <span className="countdown-label">MIN</span>
-          </div>
-          <span className="countdown-sep" aria-hidden="true">
-            :
-          </span>
-          <div className="countdown-item">
-            <span className="countdown-value">{timeLeft.seconds}</span>
-            <span className="countdown-label">SEG</span>
-          </div>
-        </section>
+        {stage === 'thanks' && (
+          <ThankYouStage
+            submission={submission}
+            onReplayVideo={goToVideo}
+            onRestart={handleRestart}
+          />
+        )}
       </main>
 
-      {/* Bottom edge repeating micro-marquee inspired by the lower edge of the reference */}
+      {/* Bottom edge repeating micro-marquee */}
       <footer className="bottom-ticker" aria-hidden="true">
         <div className="ticker-track">
           {[...TICKER_ITEMS, ...TICKER_ITEMS].map((item, idx) => (
