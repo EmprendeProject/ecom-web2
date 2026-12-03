@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { buildShareStoryFile, triggerFileDownload } from '../lib/shareCard'
 import { EcomLogo } from './EcomLogo'
 
 function generatePassCode(name, city) {
@@ -10,8 +11,11 @@ function generatePassCode(name, city) {
   return `EC27-${String(1000 + Math.abs(hash)).padStart(4, '0')}`
 }
 
-export function ThankYouStage({ submission, onReplayVideo, onRestart }) {
+export function ThankYouStage({ submission }) {
   const [tilt, setTilt] = useState({ rx: 0, ry: 0, gx: 50, gy: 25 })
+  const [shareState, setShareState] = useState('idle') // 'idle' | 'working' | 'shared' | 'downloaded' | 'error'
+  const readyFileRef = useRef(null)
+
   const isCompany = submission?.audienceType === 'company'
   const queueNumber = submission?.queueNumber || 35
 
@@ -25,6 +29,29 @@ export function ThankYouStage({ submission, onReplayVideo, onRestart }) {
     if (isCompany) return `B2B-#${queueNumber}`
     return generatePassCode(submission?.name || 'eCOM', submission?.city || 'VZLA')
   }, [isCompany, queueNumber, submission?.name, submission?.city])
+
+  // Pre-generate the 9:16 Story PNG immediately on mount so mobile Web Share fires inside the click gesture
+  useEffect(() => {
+    let active = true
+    readyFileRef.current = null
+
+    buildShareStoryFile({
+      isCompany,
+      submission,
+      passCode,
+      queueNumber,
+    })
+      .then((file) => {
+        if (active) readyFileRef.current = file
+      })
+      .catch(() => {
+        // Will retry lazily on button click if needed
+      })
+
+    return () => {
+      active = false
+    }
+  }, [isCompany, submission, passCode, queueNumber])
 
   function handleBadgeMove(event) {
     const rect = event.currentTarget.getBoundingClientRect()
@@ -44,6 +71,72 @@ export function ThankYouStage({ submission, onReplayVideo, onRestart }) {
     setTilt({ rx: 0, ry: 0, gx: 50, gy: 25 })
   }
 
+  async function ensureStoryFile() {
+    if (readyFileRef.current) return readyFileRef.current
+    const file = await buildShareStoryFile({
+      isCompany,
+      submission,
+      passCode,
+      queueNumber,
+    })
+    readyFileRef.current = file
+    return file
+  }
+
+  async function handleShareResult() {
+    setShareState('working')
+    try {
+      const file = await ensureStoryFile()
+      const shareText = isCompany
+        ? `¡${submission?.companyName || 'Nuestra empresa'} fue preseleccionada en la lista de espera de eCOM Venezuela 2027 (#${queueNumber})!`
+        : '¡Definitivamente eCOM es para mí! Ya estoy en la lista prioritaria para eCOM Venezuela 2027.'
+
+      const sharePayload = {
+        files: [file],
+        title: 'eCOM Venezuela 2027',
+        text: shareText,
+      }
+
+      if (
+        typeof navigator !== 'undefined' &&
+        typeof navigator.share === 'function' &&
+        typeof navigator.canShare === 'function' &&
+        navigator.canShare({ files: [file] })
+      ) {
+        await navigator.share(sharePayload)
+        setShareState('shared')
+        return
+      }
+
+      triggerFileDownload(file)
+      setShareState('downloaded')
+    } catch (err) {
+      if (err && err.name === 'AbortError') {
+        setShareState('idle')
+        return
+      }
+      // Fallback to direct download if Web Share rejects
+      try {
+        const file = await ensureStoryFile()
+        triggerFileDownload(file)
+        setShareState('downloaded')
+      } catch {
+        setShareState('error')
+      }
+    }
+  }
+
+  async function handleDownloadStory() {
+    setShareState('working')
+    try {
+      const file = await ensureStoryFile()
+      triggerFileDownload(file)
+      setShareState('downloaded')
+    } catch {
+      setShareState('error')
+    }
+  }
+
   return (
     <section
       className={`stage-panel thanks-stage ${isCompany ? 'is-company-thanks' : ''}`}
@@ -58,11 +151,6 @@ export function ThankYouStage({ submission, onReplayVideo, onRestart }) {
         <div className="thanks-copy-col">
           {isCompany ? (
             <>
-              <div className="status-pill status-pill-success">
-                <span className="status-dot" aria-hidden="true" />
-                <span>EMPRESA PRESELECCIONADA · LISTA DE ESPERA 2027</span>
-              </div>
-
               <h2 className="thanks-headline">
                 <span className="thanks-kicker">
                   {submission?.companyName
@@ -106,42 +194,6 @@ export function ThankYouStage({ submission, onReplayVideo, onRestart }) {
                 <strong>te estaremos contactando</strong> muy pronto con los próximos
                 pasos para confirmar tu participación.
               </p>
-
-              <div className="thanks-summary-box">
-                <div className="summary-row">
-                  <span className="summary-key">EMPRESA PRESELECCIONADA</span>
-                  <span className="summary-val">
-                    {submission?.companyName || 'Empresa aliada'} ·{' '}
-                    {submission?.industry || 'Ecosistema Digital'}
-                  </span>
-                </div>
-
-                <div className="summary-row">
-                  <span className="summary-key">REPRESENTANTE Y CONTACTO</span>
-                  <span className="summary-val">
-                    {submission?.name}
-                    {submission?.jobTitle ? ` (${submission.jobTitle})` : ''}
-                    {submission?.contact ? ` · ${submission.contact}` : ''}
-                  </span>
-                </div>
-
-                {submission?.companySize && (
-                  <div className="summary-row">
-                    <span className="summary-key">TAMAÑO DE EQUIPO</span>
-                    <span className="summary-val">{submission.companySize}</span>
-                  </div>
-                )}
-
-                {submission?.participationGoals?.length > 0 && (
-                  <div className="summary-topics">
-                    {submission.participationGoals.map((goal) => (
-                      <span className="topic-chip" key={goal}>
-                        ✦ {goal}
-                      </span>
-                    ))}
-                  </div>
-                )}
-              </div>
             </>
           ) : (
             <>
@@ -204,22 +256,53 @@ export function ThankYouStage({ submission, onReplayVideo, onRestart }) {
             </>
           )}
 
-          <div className="thanks-actions">
-            <button
-              type="button"
-              className="outline-pill-btn"
-              onClick={onReplayVideo}
-            >
-              <span>VER VIDEO 2026 DE NUEVO</span>
-            </button>
+          {/* Share result for Instagram Stories / WhatsApp Status */}
+          <div className="thanks-share-zone">
+            <div className="thanks-actions">
+              <button
+                type="button"
+                className="primary-glow-btn btn-compact"
+                onClick={() => void handleShareResult()}
+                disabled={shareState === 'working'}
+              >
+                <span className="btn-sheen" aria-hidden="true" />
+                <span>
+                  {shareState === 'working'
+                    ? 'GENERANDO IMAGEN...'
+                    : 'COMPARTIR RESULTADO'}
+                </span>
+                <span className="btn-arrow" aria-hidden="true">
+                  ↗
+                </span>
+              </button>
 
-            <button
-              type="button"
-              className="ghost-text-btn"
-              onClick={onRestart}
-            >
-              ↺ Reiniciar experiencia
-            </button>
+              <button
+                type="button"
+                className="outline-pill-btn"
+                onClick={() => void handleDownloadStory()}
+                disabled={shareState === 'working'}
+              >
+                <span>↓ GUARDAR PARA STORIES</span>
+              </button>
+            </div>
+
+            {shareState === 'shared' && (
+              <p className="share-feedback" role="status">
+                ✦ ¡Listo para compartir en tus Stories o Estados!
+              </p>
+            )}
+
+            {shareState === 'downloaded' && (
+              <p className="share-feedback" role="status">
+                ✦ Imagen 9:16 descargada — súbela directo a tus Stories de Instagram o Estados de WhatsApp.
+              </p>
+            )}
+
+            {shareState === 'error' && (
+              <p className="share-feedback is-error" role="alert">
+                No se pudo generar la imagen. Intenta de nuevo.
+              </p>
+            )}
           </div>
         </div>
 

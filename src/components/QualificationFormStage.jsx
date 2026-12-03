@@ -50,11 +50,12 @@ const TOPIC_OPTIONS = [
 // Company-specific options aligned with docs/evento.md
 const COMPANY_JOB_TITLES = [
   { label: 'CEO / Fundador / Socio', tag: 'DIRECCIÓN' },
+  { label: 'Director / Gerente General', tag: 'GERENCIA' },
   { label: 'Director / Gerente de Marketing', tag: 'MARKETING' },
   { label: 'Gerente Comercial / Ventas', tag: 'VENTAS' },
-  { label: 'Gerente Tech / Transformación Digital', tag: 'TECH' },
   { label: 'Gerente de eCommerce / Operaciones', tag: 'ECOM' },
   { label: 'Brand Manager / Alianzas', tag: 'ALIANZAS' },
+  { label: 'Desarrollo de Negocios / Expansión', tag: 'NEGOCIOS' },
   { label: 'Otro cargo', tag: 'OTRO' },
 ]
 
@@ -71,23 +72,28 @@ const COMPANY_INDUSTRIES = [
 
 const COMPANY_GOALS = [
   {
-    value: 'Exposición de marca, productos o servicios',
-    sub: 'Presencia destacada ante empresarios, emprendedores y marcas del sector.',
-    badge: 'EXPOSITOR',
+    value: 'Quiero tener un stand en el evento',
+    sub: 'Expón tu marca, productos y servicios frente a todo el ecosistema digital.',
+    badge: 'STAND',
   },
   {
-    value: 'Alianza estratégica o visibilidad comercial',
-    sub: 'Posicionar la marca dentro del ecosistema digital de Venezuela.',
+    value: 'Quiero ser aliado del evento',
+    sub: 'Suma fuerzas con eCOM a través de alianzas estratégicas y visibilidad comercial.',
     badge: 'ALIADO',
   },
   {
-    value: 'Asistir con nuestro equipo corporativo',
-    sub: 'Capacitar al equipo en ventas digitales, IA y automatización.',
+    value: 'Quiero asistir con nuestro equipo corporativo',
+    sub: 'Capacita a tu equipo en comercio electrónico, marketing, IA y automatización.',
     badge: 'EQUIPO',
   },
   {
+    value: 'Quiero ser patrocinador del evento',
+    sub: 'Posiciona tu marca como referente oficial de eCOM 2027.',
+    badge: 'PATROCINIO',
+  },
+  {
     value: 'Networking B2B y nuevas oportunidades de negocio',
-    sub: 'Conectar directamente con tomadores de decisión y clientes potenciales.',
+    sub: 'Conecta directamente con tomadores de decisión, empresarios y potenciales clientes.',
     badge: 'B2B',
   },
 ]
@@ -914,7 +920,7 @@ export function QualificationFormStage({ onComplete, onBackToVideo }) {
           {isCompany && step === 4 && (
             <div className="question-pane" key="c-goals">
               <h2 className="question-title">
-                ¿Cómo les gustaría participar en eCOM 2027?
+                ¿Cómo te gustaría participar en eCOM 2027?
               </h2>
               <p className="question-subtitle">
                 Puedes seleccionar una o varias opciones según los objetivos de tu marca.

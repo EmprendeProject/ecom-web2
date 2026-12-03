@@ -38,7 +38,6 @@ const VIDEO_TICKER_ITEMS = [
 function App() {
   const [stage, setStage] = useState('intro')
   const [submission, setSubmission] = useState(null)
-  const [introKey, setIntroKey] = useState(0)
   const [pointer, setPointer] = useState({ x: 50, y: 45 })
 
   useEffect(() => {
@@ -61,12 +60,6 @@ function App() {
     setStage('thanks')
   }, [])
 
-  const handleRestart = useCallback(() => {
-    setSubmission(null)
-    setIntroKey((k) => k + 1)
-    setStage('intro')
-  }, [])
-
   const activeIndex = JOURNEY_STEPS.findIndex((item) => item.id === stage)
   const tickerItems = stage === 'video' ? VIDEO_TICKER_ITEMS : TICKER_ITEMS
 
@@ -81,34 +74,34 @@ function App() {
     >
       <PlasmaBackdrop stage={stage} />
 
-      {/* Top micro-header + subtle 4-step journey progress */}
+      {/* Top micro-header + 4-step journey progress (hidden on final thank-you stage) */}
       <header className="top-bar">
         {stage !== 'video' && (
           <p className="top-eyebrow">EL EVENTO MÁS GRANDE DE ECOMMERCE EN VZLA</p>
         )}
 
-        <nav className="journey-rail" aria-label="Progreso de la experiencia">
-          {JOURNEY_STEPS.map((item, idx) => {
-            const isActive = idx === activeIndex
-            const isCompleted = idx < activeIndex
-            return (
-              <div
-                key={item.id}
-                className={`rail-node ${isActive ? 'is-active' : ''} ${isCompleted ? 'is-done' : ''}`}
-              >
-                <span className="rail-num">{item.num}</span>
-                <span className="rail-label">{item.label}</span>
-              </div>
-            )
-          })}
-        </nav>
+        {stage !== 'thanks' && (
+          <nav className="journey-rail" aria-label="Progreso de la experiencia">
+            {JOURNEY_STEPS.map((item, idx) => {
+              const isActive = idx === activeIndex
+              const isCompleted = idx < activeIndex
+              return (
+                <div
+                  key={item.id}
+                  className={`rail-node ${isActive ? 'is-active' : ''} ${isCompleted ? 'is-done' : ''}`}
+                >
+                  <span className="rail-num">{item.num}</span>
+                  <span className="rail-label">{item.label}</span>
+                </div>
+              )
+            })}
+          </nav>
+        )}
       </header>
 
       {/* Main interactive stage container */}
       <main className="experience-main">
-        {stage === 'intro' && (
-          <IntroHeroStage key={introKey} onStart={goToVideo} />
-        )}
+        {stage === 'intro' && <IntroHeroStage onStart={goToVideo} />}
 
         {stage === 'video' && (
           <VideoStage onComplete={goToForm} onBack={goToIntro} />
@@ -121,13 +114,7 @@ function App() {
           />
         )}
 
-        {stage === 'thanks' && (
-          <ThankYouStage
-            submission={submission}
-            onReplayVideo={goToVideo}
-            onRestart={handleRestart}
-          />
-        )}
+        {stage === 'thanks' && <ThankYouStage submission={submission} />}
       </main>
 
       {/* Bottom edge repeating micro-marquee */}
