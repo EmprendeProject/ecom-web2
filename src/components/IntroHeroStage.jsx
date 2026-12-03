@@ -1,26 +1,12 @@
-import { useEffect, useState } from 'react'
 import { EcomLogo } from './EcomLogo'
 
 export function IntroHeroStage({ onStart }) {
-  const [introDone, setIntroDone] = useState(() => {
-    if (typeof window === 'undefined') return false
-    return window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  })
-
-  useEffect(() => {
-    if (introDone) return undefined
-    const timer = window.setTimeout(() => {
-      setIntroDone(true)
-    }, 2200)
-    return () => window.clearTimeout(timer)
-  }, [introDone])
-
   return (
     <section
-      className={`stage-panel intro-hero-stage ${introDone ? 'is-ready' : 'is-intro'}`}
+      className="stage-panel intro-hero-stage is-ready"
       aria-label="Bienvenida eCOM 2027"
     >
-      {/* Plasma ignition ring & beam shown during the intro animation */}
+      {/* Plasma ignition ring & beam shown during the logo entrance */}
       <div className="intro-fx" aria-hidden="true">
         <div className="intro-scan-beam" />
         <div className="intro-shockwave" />
@@ -32,16 +18,8 @@ export function IntroHeroStage({ onStart }) {
         <div className="logo-light-sweep" aria-hidden="true" />
       </div>
 
-      {/* Subtle loading telemetry visible only while the intro animates */}
-      <div className="intro-telemetry" aria-hidden={introDone}>
-        <span className="telemetry-label">PREPARANDO EXPERIENCIA · EDICIÓN 2027</span>
-        <span className="telemetry-track">
-          <span className="telemetry-bar" />
-        </span>
-      </div>
-
-      {/* Hero content & primary CTA revealed right after the logo animation */}
-      <div className="intro-reveal-block" aria-hidden={!introDone}>
+      {/* Hero content & primary CTA immediately visible on first impact */}
+      <div className="intro-reveal-block">
         <div className="status-pill">
           <span className="status-dot" aria-hidden="true" />
           <span>EDICIÓN 2027 · ACCESO ANTICIPADO</span>
@@ -69,7 +47,6 @@ export function IntroHeroStage({ onStart }) {
             type="button"
             className="primary-glow-btn"
             onClick={onStart}
-            tabIndex={introDone ? 0 : -1}
           >
             <span className="btn-sheen" aria-hidden="true" />
             <span>ASISTIR A ECOM 2027</span>
