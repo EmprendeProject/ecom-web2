@@ -24,6 +24,17 @@ const TICKER_ITEMS = [
   'PRE-ACCESO PRIORITARIO',
 ]
 
+const VIDEO_TICKER_ITEMS = [
+  'EDICIÓN 2027',
+  'ECOM 2027',
+  'PRE-ACCESO PRIORITARIO',
+  'EDICIÓN 2027',
+  'ECOM 2027',
+  'PRE-ACCESO PRIORITARIO',
+  'EDICIÓN 2027',
+  'ECOM 2027',
+]
+
 function App() {
   const [stage, setStage] = useState('intro')
   const [submission, setSubmission] = useState(null)
@@ -57,6 +68,7 @@ function App() {
   }, [])
 
   const activeIndex = JOURNEY_STEPS.findIndex((item) => item.id === stage)
+  const tickerItems = stage === 'video' ? VIDEO_TICKER_ITEMS : TICKER_ITEMS
 
   return (
     <div
@@ -71,7 +83,9 @@ function App() {
 
       {/* Top micro-header + subtle 4-step journey progress */}
       <header className="top-bar">
-        <p className="top-eyebrow">EL EVENTO MÁS GRANDE DE ECOMMERCE EN VZLA</p>
+        {stage !== 'video' && (
+          <p className="top-eyebrow">EL EVENTO MÁS GRANDE DE ECOMMERCE EN VZLA</p>
+        )}
 
         <nav className="journey-rail" aria-label="Progreso de la experiencia">
           {JOURNEY_STEPS.map((item, idx) => {
@@ -119,7 +133,7 @@ function App() {
       {/* Bottom edge repeating micro-marquee */}
       <footer className="bottom-ticker" aria-hidden="true">
         <div className="ticker-track">
-          {[...TICKER_ITEMS, ...TICKER_ITEMS].map((item, idx) => (
+          {[...tickerItems, ...tickerItems].map((item, idx) => (
             <span className="ticker-item" key={idx}>
               {item}
             </span>

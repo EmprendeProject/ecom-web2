@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 const VIMEO_ID = '1246927283'
 const VIMEO_HASH = 'cde4f5798c'
 const VIMEO_DIRECT_URL = `https://vimeo.com/${VIMEO_ID}/${VIMEO_HASH}?fl=ip&fe=ec`
-const VIMEO_EMBED_URL = `https://player.vimeo.com/video/${VIMEO_ID}?h=${VIMEO_HASH}&badge=0&autopause=0&api=1&color=9333ea&title=0&byline=0&portrait=0&dnt=1`
+const VIMEO_EMBED_URL = `https://player.vimeo.com/video/${VIMEO_ID}?h=${VIMEO_HASH}&badge=0&autopause=0&api=1&color=9333ea&title=0&byline=0&portrait=0&dnt=1&transparent=0`
 
 export function VideoStage({ onComplete, onBack }) {
   const iframeRef = useRef(null)
@@ -14,8 +14,8 @@ export function VideoStage({ onComplete, onBack }) {
     if (typeof window === 'undefined') return true
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches
   })
+  const [videoRatio, setVideoRatio] = useState(16 / 9)
   const [isPortrait, setIsPortrait] = useState(false)
-  const [hasPlayed, setHasPlayed] = useState(false)
   const [watchPercent, setWatchPercent] = useState(0)
   const [videoFinished, setVideoFinished] = useState(false)
 
@@ -28,13 +28,21 @@ export function VideoStage({ onComplete, onBack }) {
     return () => window.clearTimeout(timer)
   }, [playerVisible])
 
-  // Listen to Vimeo player postMessage events for playback progress, aspect ratio, and finish auto-advance
+  // Listen to Vimeo player postMessage events for playback progress, exact aspect ratio, and finish auto-advance
   useEffect(() => {
     function postToVimeo(method, value) {
       const target = iframeRef.current?.contentWindow
       if (!target) return
       const payload = value === undefined ? { method } : { method, value }
       target.postMessage(JSON.stringify(payload), '*')
+    }
+
+    function applyAspectRatio() {
+      const { width, height } = dimsRef.current
+      if (width > 0 && height > 0) {
+        setVideoRatio(width / height)
+        setIsPortrait(height > width)
+      }
     }
 
     function handleMessage(event) {
@@ -54,7 +62,6 @@ export function VideoStage({ onComplete, onBack }) {
       if (!data || typeof data !== 'object') return
 
       if (data.event === 'ready') {
-        postToVimeo('addEventListener', 'play')
         postToVimeo('addEventListener', 'playProgress')
         postToVimeo('addEventListener', 'finish')
         postToVimeo('getVideoWidth')
@@ -63,25 +70,16 @@ export function VideoStage({ onComplete, onBack }) {
 
       if (data.method === 'getVideoWidth' && typeof data.value === 'number') {
         dimsRef.current.width = data.value
-        if (dimsRef.current.height > 0) {
-          setIsPortrait(dimsRef.current.height > dimsRef.current.width)
-        }
+        applyAspectRatio()
       }
 
       if (data.method === 'getVideoHeight' && typeof data.value === 'number') {
         dimsRef.current.height = data.value
-        if (dimsRef.current.width > 0) {
-          setIsPortrait(dimsRef.current.height > dimsRef.current.width)
-        }
-      }
-
-      if (data.event === 'play') {
-        setHasPlayed(true)
+        applyAspectRatio()
       }
 
       if (data.event === 'playProgress' && data.data && typeof data.data.percent === 'number') {
         const pct = Math.min(100, Math.round(data.data.percent * 100))
-        setHasPlayed(true)
         setWatchPercent((prev) => Math.max(prev, pct))
       }
 
@@ -142,7 +140,10 @@ export function VideoStage({ onComplete, onBack }) {
 
       {playerVisible && (
         <div className="video-content-reveal">
-          <div className={`video-frame-shell ${isPortrait ? 'is-portrait' : 'is-landscape'}`}>
+          <div
+            className={`video-frame-shell ${isPortrait ? 'is-portrait' : 'is-landscape'}`}
+            style={{ '--video-ratio': String(videoRatio) }}
+          >
             <div className="video-frame-inner">
               <iframe
                 ref={iframeRef}
@@ -152,26 +153,12 @@ export function VideoStage({ onComplete, onBack }) {
                 allowFullScreen
               />
             </div>
-
-            {/* Live subtle purple progress bar synced to Vimeo playback */}
-            <div className="video-progress-bar" aria-hidden="true">
-              <div
-                className="video-progress-fill"
-                style={{ width: `${watchPercent}%` }}
-              />
-            </div>
           </div>
 
           <div className="video-footer-actions">
-            {videoFinished ? (
+            {videoFinished && (
               <p className="video-status-msg is-unlocked" role="status">
                 ✦ ¡Listo! Te estamos llevando a la validación para eCOM 2027...
-              </p>
-            ) : (
-              <p className="video-status-msg">
-                {hasPlayed
-                  ? `Reproduciendo recap eCOM 2026 (${watchPercent}%) — al terminar pasarás al formulario.`
-                  : 'Dale play para revivir eCOM 2026. Al finalizar pasarás automáticamente al siguiente paso.'}
               </p>
             )}
 

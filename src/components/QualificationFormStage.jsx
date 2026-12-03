@@ -1,18 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
+import {
+  submitAttendeeRegistration,
+  submitCompanyRegistration,
+} from '../lib/supabase'
 
 const AUDIENCE_OPTIONS = [
-  {
-    value: 'attendee',
-    title: 'Como asistente',
-    sub: 'Quiero aprender, hacer networking y asegurar prioridad para las entradas de eCOM 2027.',
-    badge: 'PERSONAL',
-  },
-  {
-    value: 'company',
-    title: 'Como empresa',
-    sub: 'Represento una marca o negocio interesado en participar, exponer o generar oportunidades comerciales.',
-    badge: 'EMPRESAS & MARCAS',
-  },
+  { value: 'attendee', title: 'Como asistente' },
+  { value: 'company', title: 'Como empresa' },
 ]
 
 const CITY_OPTIONS = [
@@ -27,32 +21,19 @@ const CITY_OPTIONS = [
 ]
 
 const ROLE_OPTIONS = [
-  { label: 'Marketing Digital & Growth', tag: 'GROWTH' },
-  { label: 'Fundador / Dueño de eCommerce', tag: 'FOUNDER' },
-  { label: 'Gerente Tech / Producto / IT', tag: 'TECH' },
-  { label: 'Ventas & Estrategia Comercial', tag: 'VENTAS' },
-  { label: 'Logística, Pagos & Operaciones', tag: 'OPS' },
-  { label: 'Branding & Contenido', tag: 'BRAND' },
-  { label: 'Emprendedor / Lanzando tienda', tag: 'STARTUP' },
-  { label: 'Otra área', tag: 'OTRO' },
+  { label: 'Marketing digital', tag: 'MARKETING' },
+  { label: 'Tengo tienda eCommerce', tag: 'ECOMMERCE' },
+  { label: 'Gerente de empresa', tag: 'GERENCIA' },
+  { label: 'Ventas y estrategia comercial', tag: 'VENTAS' },
+  { label: 'Trabajo en logística', tag: 'LOGÍSTICA' },
+  { label: 'Creación de contenido', tag: 'CONTENIDO' },
+  { label: 'Tengo tienda física', tag: 'RETAIL' },
+  { label: 'Soy emprendedor', tag: 'EMPRENDEDOR' },
 ]
 
 const ATTENDANCE_OPTIONS = [
-  {
-    value: 'Sí, estuve en eCOM 2026',
-    sub: 'Ya viví la energía de la edición pasada y quiero volver.',
-    badge: 'ALUMNI 2026',
-  },
-  {
-    value: 'Sí, en ediciones anteriores',
-    sub: 'Conozco eCOM y regreso con todo para el 2027.',
-    badge: 'COMUNIDAD',
-  },
-  {
-    value: 'No, será mi primera vez',
-    sub: 'Listo para vivir mi primer eCOM en grande.',
-    badge: 'PRIMERA VEZ',
-  },
+  { value: 'Sí, estuve en eCOM', badge: 'ALUMNI' },
+  { value: 'No, esta será mi primera vez', badge: 'PRIMERA VEZ' },
 ]
 
 const TOPIC_OPTIONS = [
@@ -136,28 +117,18 @@ const COMPANY_SIZES = [
 
 const TOTAL_STEPS = 6 // Step 0 (mode selector) + 5 tailored steps
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H']
-const WAITLIST_STORAGE_KEY = 'ecom2027_company_waitlist_number'
 
-function getNextCompanyQueueNumber() {
-  try {
-    const stored = window.localStorage.getItem(WAITLIST_STORAGE_KEY)
-    if (stored) {
-      const parsed = Number.parseInt(stored, 10)
-      if (!Number.isNaN(parsed) && parsed >= 35) {
-        return parsed
-      }
-    }
-    window.localStorage.setItem(WAITLIST_STORAGE_KEY, '35')
-  } catch {
-    // Fallback if storage is unavailable
-  }
-  return 35
+function waitMs(ms) {
+  return new Promise((resolve) => {
+    window.setTimeout(resolve, ms)
+  })
 }
 
 export function QualificationFormStage({ onComplete, onBackToVideo }) {
   // subPhase: 'gate' | 'questions' | 'evaluating'
   const [subPhase, setSubPhase] = useState('gate')
   const [step, setStep] = useState(0)
+  const [submitError, setSubmitError] = useState('')
   const [formData, setFormData] = useState({
     audienceType: '', // 'attendee' | 'company'
     // Shared / Attendee fields
@@ -180,10 +151,13 @@ export function QualificationFormStage({ onComplete, onBackToVideo }) {
   })
 
   const advanceTimerRef = useRef(null)
+  const mountedRef = useRef(true)
   const isCompany = formData.audienceType === 'company'
 
   useEffect(() => {
+    mountedRef.current = true
     return () => {
+      mountedRef.current = false
       if (advanceTimerRef.current) {
         window.clearTimeout(advanceTimerRef.current)
       }
@@ -322,35 +296,35 @@ export function QualificationFormStage({ onComplete, onBackToVideo }) {
     return false
   }
 
-  function handleNext(event) {
-    if (event) event.preventDefault()
-    if (!canAdvanceCurrentStep()) return
-
-    if (step < TOTAL_STEPS - 1) {
-      setStep((s) => s + 1)
-      return
-    }
-
-    // Final submission -> brief evaluating beat, then pass tailored payload to Thank You
+  async function submitRegistration() {
+    setSubmitError('')
     setSubPhase('evaluating')
 
-    let finalPayload
-    if (!isCompany) {
-      const resolvedCity =
-        formData.city === 'Otra ciudad / Exterior' && formData.customCity.trim()
-          ? formData.customCity.trim()
-          : formData.city
+    try {
+      if (!isCompany) {
+        const resolvedCity =
+          formData.city === 'Otra ciudad / Exterior' && formData.customCity.trim()
+            ? formData.customCity.trim()
+            : formData.city
 
-      finalPayload = {
-        audienceType: 'attendee',
-        name: formData.name.trim(),
-        email: formData.email.trim(),
-        city: resolvedCity,
-        role: formData.role,
-        attendedBefore: formData.attendedBefore,
-        topics: formData.topics,
+        const payload = {
+          audienceType: 'attendee',
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          city: resolvedCity,
+          role: formData.role,
+          attendedBefore: formData.attendedBefore,
+          topics: formData.topics,
+        }
+
+        await Promise.all([submitAttendeeRegistration(payload), waitMs(1400)])
+
+        if (mountedRef.current) {
+          onComplete(payload)
+        }
+        return
       }
-    } else {
+
       const resolvedJob =
         formData.jobTitle === 'Otro cargo' && formData.customJobTitle.trim()
           ? formData.customJobTitle.trim()
@@ -360,7 +334,7 @@ export function QualificationFormStage({ onComplete, onBackToVideo }) {
           ? formData.customIndustry.trim()
           : formData.industry
 
-      finalPayload = {
+      const companyPayload = {
         audienceType: 'company',
         companyName: formData.companyName.trim(),
         name: formData.name.trim(),
@@ -369,13 +343,35 @@ export function QualificationFormStage({ onComplete, onBackToVideo }) {
         industry: resolvedIndustry,
         participationGoals: formData.participationGoals,
         companySize: formData.companySize,
-        queueNumber: getNextCompanyQueueNumber(),
+      }
+
+      const [queueNumber] = await Promise.all([
+        submitCompanyRegistration(companyPayload),
+        waitMs(1400),
+      ])
+
+      if (mountedRef.current) {
+        onComplete({ ...companyPayload, queueNumber })
+      }
+    } catch {
+      if (mountedRef.current) {
+        setSubmitError(
+          'No pudimos guardar tu registro en este momento. Verifica tu conexión e inténtalo de nuevo.',
+        )
       }
     }
+  }
 
-    advanceTimerRef.current = window.setTimeout(() => {
-      onComplete(finalPayload)
-    }, 1600)
+  function handleNext(event) {
+    if (event) event.preventDefault()
+    if (!canAdvanceCurrentStep()) return
+
+    if (step < TOTAL_STEPS - 1) {
+      setStep((s) => s + 1)
+      return
+    }
+
+    void submitRegistration()
   }
 
   function handlePrev() {
@@ -445,47 +441,79 @@ export function QualificationFormStage({ onComplete, onBackToVideo }) {
         aria-live="polite"
       >
         <div className="eval-card">
-          <div className="eval-spinner" aria-hidden="true">
-            <span className="eval-ring" />
-            <span className="eval-core" />
-          </div>
-          <p className="eval-eyebrow">
-            {isCompany
-              ? 'EVALUANDO POSTULACIÓN EMPRESARIAL · ECOM 2027'
-              : 'ANALIZANDO TU PERFIL · ECOM 2027'}
-          </p>
-          <h2 className="eval-title">
-            {isCompany
-              ? `Revisando disponibilidad para ${formData.companyName.trim() || 'tu empresa'}...`
-              : `Validando acceso para ${formData.name.trim().split(' ')[0] || 'ti'}...`}
-          </h2>
-          <ul className="eval-checklist">
-            {isCompany ? (
-              <>
-                <li className="eval-check-item delay-1">
-                  <span>✦</span> Datos de empresa y sector verificados
-                </li>
-                <li className="eval-check-item delay-2">
-                  <span>✦</span> Evaluando cupos para marcas participantes
-                </li>
-                <li className="eval-check-item delay-3">
-                  <span>✦</span> Asignando lugar en lista de espera prioritaria
-                </li>
-              </>
-            ) : (
-              <>
-                <li className="eval-check-item delay-1">
-                  <span>✦</span> Perfil y ciudad registrados
-                </li>
-                <li className="eval-check-item delay-2">
-                  <span>✦</span> Intereses conectados con la agenda 2027
-                </li>
-                <li className="eval-check-item delay-3">
-                  <span>✦</span> Reservando prioridad en preventa
-                </li>
-              </>
-            )}
-          </ul>
+          {submitError ? (
+            <>
+              <p className="eval-eyebrow">CONEXIÓN INTERRUMPIDA</p>
+              <h2 className="eval-title">Hubo un problema al enviar</h2>
+              <p className="eval-error-msg" role="alert">
+                {submitError}
+              </p>
+              <div className="eval-error-actions">
+                <button
+                  type="button"
+                  className="primary-glow-btn btn-compact"
+                  onClick={() => void submitRegistration()}
+                >
+                  <span className="btn-sheen" aria-hidden="true" />
+                  <span>REINTENTAR ENVÍO</span>
+                </button>
+                <button
+                  type="button"
+                  className="ghost-text-btn"
+                  onClick={() => {
+                    setSubmitError('')
+                    setSubPhase('questions')
+                  }}
+                >
+                  ← Volver a revisar
+                </button>
+              </div>
+            </>
+          ) : (
+            <>
+              <div className="eval-spinner" aria-hidden="true">
+                <span className="eval-ring" />
+                <span className="eval-core" />
+              </div>
+              <p className="eval-eyebrow">
+                {isCompany
+                  ? 'EVALUANDO POSTULACIÓN EMPRESARIAL · ECOM 2027'
+                  : 'ANALIZANDO TU PERFIL · ECOM 2027'}
+              </p>
+              <h2 className="eval-title">
+                {isCompany
+                  ? `Revisando disponibilidad para ${formData.companyName.trim() || 'tu empresa'}...`
+                  : `Validando acceso para ${formData.name.trim().split(' ')[0] || 'ti'}...`}
+              </h2>
+              <ul className="eval-checklist">
+                {isCompany ? (
+                  <>
+                    <li className="eval-check-item delay-1">
+                      <span>✦</span> Datos de empresa y sector verificados
+                    </li>
+                    <li className="eval-check-item delay-2">
+                      <span>✦</span> Evaluando cupos para marcas participantes
+                    </li>
+                    <li className="eval-check-item delay-3">
+                      <span>✦</span> Asignando lugar en lista de espera prioritaria
+                    </li>
+                  </>
+                ) : (
+                  <>
+                    <li className="eval-check-item delay-1">
+                      <span>✦</span> Perfil y ciudad registrados
+                    </li>
+                    <li className="eval-check-item delay-2">
+                      <span>✦</span> Intereses conectados con la agenda 2027
+                    </li>
+                    <li className="eval-check-item delay-3">
+                      <span>✦</span> Reservando prioridad en preventa
+                    </li>
+                  </>
+                )}
+              </ul>
+            </>
+          )}
         </div>
       </section>
     )
@@ -524,10 +552,7 @@ export function QualificationFormStage({ onComplete, onBackToVideo }) {
           {/* STEP 0: ASISTENTE VS EMPRESA */}
           {step === 0 && (
             <div className="question-pane" key="q-audience">
-              <h2 className="question-title">¿Cómo deseas asistir a eCOM 2027?</h2>
-              <p className="question-subtitle">
-                Elige si vienes por cuenta propia o en representación de una empresa o marca.
-              </p>
+              <h2 className="question-title">¿Cómo deseas participar en eCOM 2027?</h2>
 
               <div className="audience-grid">
                 {AUDIENCE_OPTIONS.map((item, idx) => {
@@ -540,14 +565,10 @@ export function QualificationFormStage({ onComplete, onBackToVideo }) {
                       onClick={() => handleSelectAudience(item.value)}
                       aria-pressed={selected}
                     >
-                      <div className="audience-card-top">
-                        <span className="choice-keycap">{LETTERS[idx]}</span>
-                        <span className="choice-tag">{item.badge}</span>
-                      </div>
+                      <span className="choice-keycap">{LETTERS[idx]}</span>
                       <strong className="audience-card-title">{item.title}</strong>
-                      <p className="audience-card-sub">{item.sub}</p>
-                      <span className="audience-card-cta" aria-hidden="true">
-                        {selected ? 'Seleccionado ✓' : 'Elegir esta opción ⟶'}
+                      <span className="choice-check" aria-hidden="true">
+                        {selected ? '✓' : '⟶'}
                       </span>
                     </button>
                   )
@@ -678,7 +699,7 @@ export function QualificationFormStage({ onComplete, onBackToVideo }) {
             <div className="question-pane" key="a-attended">
               <h2 className="question-title">¿Has asistido antes a eCOM?</h2>
               <p className="question-subtitle">
-                Queremos saber si eres parte de la comunidad alumni o si debutas en 2027.
+                Cuéntanos si ya formaste parte de una edición anterior.
               </p>
 
               <div className="options-stack">
@@ -693,10 +714,7 @@ export function QualificationFormStage({ onComplete, onBackToVideo }) {
                       aria-pressed={selected}
                     >
                       <span className="choice-keycap">{LETTERS[idx]}</span>
-                      <span className="choice-text-col">
-                        <span className="choice-label">{item.value}</span>
-                        <span className="choice-sub">{item.sub}</span>
-                      </span>
+                      <span className="choice-label">{item.value}</span>
                       <span className="choice-tag">{item.badge}</span>
                     </button>
                   )
