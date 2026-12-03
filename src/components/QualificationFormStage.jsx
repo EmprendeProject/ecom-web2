@@ -130,6 +130,15 @@ function waitMs(ms) {
   })
 }
 
+function isValidPhone(value) {
+  const digits = value.replace(/\D/g, '')
+  return digits.length >= 7 && value.trim().length <= 40
+}
+
+function isValidEmail(value) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim())
+}
+
 export function QualificationFormStage({ onComplete, onBackToVideo }) {
   // subPhase: 'gate' | 'questions' | 'evaluating'
   const [subPhase, setSubPhase] = useState('gate')
@@ -137,9 +146,11 @@ export function QualificationFormStage({ onComplete, onBackToVideo }) {
   const [submitError, setSubmitError] = useState('')
   const [formData, setFormData] = useState({
     audienceType: '', // 'attendee' | 'company'
-    // Shared / Attendee fields
+    // Shared contact fields
     name: '',
+    phone: '',
     email: '',
+    // Attendee fields
     city: '',
     customCity: '',
     role: '',
@@ -147,7 +158,6 @@ export function QualificationFormStage({ onComplete, onBackToVideo }) {
     topics: [],
     // Company fields
     companyName: '',
-    companyContact: '',
     jobTitle: '',
     customJobTitle: '',
     industry: '',
@@ -261,7 +271,13 @@ export function QualificationFormStage({ onComplete, onBackToVideo }) {
     if (step === 0) return Boolean(formData.audienceType)
 
     if (!isCompany) {
-      if (step === 1) return formData.name.trim().length >= 2
+      if (step === 1) {
+        return (
+          formData.name.trim().length >= 2 &&
+          isValidPhone(formData.phone) &&
+          isValidEmail(formData.email)
+        )
+      }
       if (step === 2) {
         if (!formData.city) return false
         if (formData.city === 'Otra ciudad / Exterior') {
@@ -280,7 +296,8 @@ export function QualificationFormStage({ onComplete, onBackToVideo }) {
       return (
         formData.companyName.trim().length >= 2 &&
         formData.name.trim().length >= 2 &&
-        formData.companyContact.trim().length >= 5
+        isValidPhone(formData.phone) &&
+        isValidEmail(formData.email)
       )
     }
     if (step === 2) {
@@ -316,6 +333,7 @@ export function QualificationFormStage({ onComplete, onBackToVideo }) {
         const payload = {
           audienceType: 'attendee',
           name: formData.name.trim(),
+          phone: formData.phone.trim(),
           email: formData.email.trim(),
           city: resolvedCity,
           role: formData.role,
@@ -344,7 +362,8 @@ export function QualificationFormStage({ onComplete, onBackToVideo }) {
         audienceType: 'company',
         companyName: formData.companyName.trim(),
         name: formData.name.trim(),
-        contact: formData.companyContact.trim(),
+        phone: formData.phone.trim(),
+        email: formData.email.trim(),
         jobTitle: resolvedJob,
         industry: resolvedIndustry,
         participationGoals: formData.participationGoals,
@@ -590,7 +609,7 @@ export function QualificationFormStage({ onComplete, onBackToVideo }) {
             <div className="question-pane" key="a-name">
               <h2 className="question-title">¿Cómo te llamas?</h2>
               <p className="question-subtitle">
-                Personalizaremos tu pase de acceso prioritario con tu nombre.
+                Déjanos tus datos para personalizar tu pase y avisarte primero cuando abran las entradas.
               </p>
 
               <div className="input-stack">
@@ -604,26 +623,43 @@ export function QualificationFormStage({ onComplete, onBackToVideo }) {
                     onChange={(e) =>
                       setFormData((prev) => ({ ...prev, name: e.target.value }))
                     }
+                    autoComplete="name"
                     autoFocus
                     required
                   />
                 </label>
 
-                <label className="field-group">
-                  <span className="field-label">
-                    CORREO ELECTRÓNICO{' '}
-                    <span className="field-opt">(OPCIONAL · PARA AVISARTE PRIMERO)</span>
-                  </span>
-                  <input
-                    type="email"
-                    className="editorial-input editorial-input-sm"
-                    placeholder="tu@correo.com"
-                    value={formData.email}
-                    onChange={(e) =>
-                      setFormData((prev) => ({ ...prev, email: e.target.value }))
-                    }
-                  />
-                </label>
+                <div className="input-row-2">
+                  <label className="field-group">
+                    <span className="field-label">TELÉFONO / WHATSAPP *</span>
+                    <input
+                      type="tel"
+                      className="editorial-input editorial-input-sm"
+                      placeholder="Ej. +58 412 1234567"
+                      value={formData.phone}
+                      onChange={(e) =>
+                        setFormData((prev) => ({ ...prev, phone: e.target.value }))
+                      }
+                      autoComplete="tel"
+                      required
+                    />
+                  </label>
+
+                  <label className="field-group">
+                    <span className="field-label">CORREO ELECTRÓNICO *</span>
+                    <input
+                      type="email"
+                      className="editorial-input editorial-input-sm"
+                      placeholder="tu@correo.com"
+                      value={formData.email}
+                      onChange={(e) =>
+                        setFormData((prev) => ({ ...prev, email: e.target.value }))
+                      }
+                      autoComplete="email"
+                      required
+                    />
+                  </label>
+                </div>
               </div>
             </div>
           )}
@@ -770,22 +806,23 @@ export function QualificationFormStage({ onComplete, onBackToVideo }) {
               </p>
 
               <div className="input-stack">
-                <label className="field-group">
-                  <span className="field-label">NOMBRE DE LA EMPRESA *</span>
-                  <input
-                    type="text"
-                    className="editorial-input"
-                    placeholder="Ej. Nova Commerce C.A."
-                    value={formData.companyName}
-                    onChange={(e) =>
-                      setFormData((prev) => ({ ...prev, companyName: e.target.value }))
-                    }
-                    autoFocus
-                    required
-                  />
-                </label>
-
                 <div className="input-row-2">
+                  <label className="field-group">
+                    <span className="field-label">NOMBRE DE LA EMPRESA *</span>
+                    <input
+                      type="text"
+                      className="editorial-input editorial-input-sm"
+                      placeholder="Ej. Nova Commerce C.A."
+                      value={formData.companyName}
+                      onChange={(e) =>
+                        setFormData((prev) => ({ ...prev, companyName: e.target.value }))
+                      }
+                      autoComplete="organization"
+                      autoFocus
+                      required
+                    />
+                  </label>
+
                   <label className="field-group">
                     <span className="field-label">TU NOMBRE COMPLETO *</span>
                     <input
@@ -796,23 +833,39 @@ export function QualificationFormStage({ onComplete, onBackToVideo }) {
                       onChange={(e) =>
                         setFormData((prev) => ({ ...prev, name: e.target.value }))
                       }
+                      autoComplete="name"
+                      required
+                    />
+                  </label>
+                </div>
+
+                <div className="input-row-2">
+                  <label className="field-group">
+                    <span className="field-label">TELÉFONO / WHATSAPP *</span>
+                    <input
+                      type="tel"
+                      className="editorial-input editorial-input-sm"
+                      placeholder="Ej. +58 412 1234567"
+                      value={formData.phone}
+                      onChange={(e) =>
+                        setFormData((prev) => ({ ...prev, phone: e.target.value }))
+                      }
+                      autoComplete="tel"
                       required
                     />
                   </label>
 
                   <label className="field-group">
-                    <span className="field-label">CORREO O WHATSAPP *</span>
+                    <span className="field-label">CORREO ELECTRÓNICO *</span>
                     <input
-                      type="text"
+                      type="email"
                       className="editorial-input editorial-input-sm"
-                      placeholder="correo@empresa.com o +58..."
-                      value={formData.companyContact}
+                      placeholder="contacto@empresa.com"
+                      value={formData.email}
                       onChange={(e) =>
-                        setFormData((prev) => ({
-                          ...prev,
-                          companyContact: e.target.value,
-                        }))
+                        setFormData((prev) => ({ ...prev, email: e.target.value }))
                       }
+                      autoComplete="email"
                       required
                     />
                   </label>

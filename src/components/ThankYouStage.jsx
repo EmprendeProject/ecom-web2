@@ -231,10 +231,12 @@ export function ThankYouStage({ submission }) {
                   </span>
                 </div>
 
-                {submission?.email && (
+                {(submission?.phone || submission?.email) && (
                   <div className="summary-row">
                     <span className="summary-key">NOTIFICACIÓN PRIORITARIA</span>
-                    <span className="summary-val">{submission.email}</span>
+                    <span className="summary-val">
+                      {[submission.phone, submission.email].filter(Boolean).join(' · ')}
+                    </span>
                   </div>
                 )}
 

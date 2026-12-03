@@ -32,9 +32,10 @@ async function callSupabaseRpc(functionName, payload) {
 }
 
 export async function submitAttendeeRegistration(data) {
-  return callSupabaseRpc('submit_attendee_2027', {
+  return callSupabaseRpc('submit_attendee_v2', {
     p_name: data.name,
-    p_email: data.email || null,
+    p_phone: data.phone,
+    p_email: data.email,
     p_city: data.city,
     p_role: data.role,
     p_attended_before: data.attendedBefore,
@@ -43,10 +44,11 @@ export async function submitAttendeeRegistration(data) {
 }
 
 export async function submitCompanyRegistration(data) {
-  const queueNumber = await callSupabaseRpc('submit_company_2027', {
+  const queueNumber = await callSupabaseRpc('submit_company_v2', {
     p_company_name: data.companyName,
     p_representative_name: data.name,
-    p_contact: data.contact,
+    p_phone: data.phone,
+    p_email: data.email,
     p_job_title: data.jobTitle,
     p_industry: data.industry,
     p_participation_goals: data.participationGoals,
