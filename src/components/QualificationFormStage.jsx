@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { sendLeadToCrm } from '../lib/crm'
 import {
   submitAttendeeRegistration,
   submitCompanyRegistration,
@@ -168,6 +169,8 @@ export function QualificationFormStage({ onComplete, onBackToVideo }) {
 
   const advanceTimerRef = useRef(null)
   const mountedRef = useRef(true)
+  // 'idle' | 'pending' | 'sent' — evita duplicar el lead en el CRM al reintentar el envío
+  const crmStatusRef = useRef('idle')
   const isCompany = formData.audienceType === 'company'
 
   useEffect(() => {
@@ -319,6 +322,21 @@ export function QualificationFormStage({ onComplete, onBackToVideo }) {
     return false
   }
 
+  // Pancake CRM en segundo plano: si falla, el registro sigue guardado en Supabase
+  // y el usuario no ve ningún error.
+  function syncLeadToCrm(payload) {
+    if (crmStatusRef.current !== 'idle') return
+    crmStatusRef.current = 'pending'
+    sendLeadToCrm(payload).then(
+      () => {
+        crmStatusRef.current = 'sent'
+      },
+      () => {
+        crmStatusRef.current = 'idle'
+      },
+    )
+  }
+
   async function submitRegistration() {
     setSubmitError('')
     setSubPhase('evaluating')
@@ -341,6 +359,7 @@ export function QualificationFormStage({ onComplete, onBackToVideo }) {
           topics: formData.topics,
         }
 
+        syncLeadToCrm(payload)
         await Promise.all([submitAttendeeRegistration(payload), waitMs(1400)])
 
         if (mountedRef.current) {
@@ -370,6 +389,7 @@ export function QualificationFormStage({ onComplete, onBackToVideo }) {
         companySize: formData.companySize,
       }
 
+      syncLeadToCrm(companyPayload)
       const [queueNumber] = await Promise.all([
         submitCompanyRegistration(companyPayload),
         waitMs(1400),
