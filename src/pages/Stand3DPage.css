@@ -1,0 +1,424 @@
+.stand3d-shell {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+  background: #130624;
+  font-family: var(--font-display);
+  color: #ffffff;
+  user-select: none;
+}
+
+.stand3d-canvas-host {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+
+.stand3d-canvas-host:active {
+  cursor: grabbing;
+}
+
+.stand3d-canvas-host canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* =========================================================
+   TOP HUD BAR
+   ========================================================= */
+
+.stand3d-hud-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  padding: clamp(0.85rem, 2vw, 1.35rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  pointer-events: none;
+}
+
+.stand3d-brand-chip,
+.stand3d-toolbar {
+  pointer-events: auto;
+}
+
+.stand3d-brand-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.58rem 1rem 0.58rem 0.9rem;
+  border-radius: 16px;
+  border: 1px solid rgba(216, 180, 254, 0.24);
+  background: rgba(14, 4, 32, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 10px 30px rgba(4, 1, 12, 0.55);
+}
+
+.stand3d-logo {
+  width: 82px;
+  height: auto;
+  display: block;
+}
+
+.stand3d-brand-divider {
+  width: 1px;
+  height: 28px;
+  background: rgba(216, 180, 254, 0.24);
+}
+
+.stand3d-brand-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.08rem;
+}
+
+.stand3d-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: #d8b4fe;
+}
+
+.stand3d-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #e9d5ff;
+  box-shadow: 0 0 10px #ffffff, 0 0 14px #a855f7;
+}
+
+.stand3d-title {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+}
+
+.stand3d-toolbar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.hud-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(216, 180, 254, 0.26);
+  background: rgba(14, 4, 32, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: rgba(243, 232, 255, 0.9);
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(4, 1, 12, 0.45);
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.hud-tool-icon {
+  padding: 0.55rem 0.75rem;
+  font-size: 0.88rem;
+}
+
+.hud-tool-btn:hover {
+  border-color: rgba(233, 213, 255, 0.72);
+  background: rgba(88, 28, 135, 0.55);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.hud-tool-btn.is-active {
+  border-color: #f3e8ff;
+  background: linear-gradient(135deg, rgba(147, 51, 234, 0.85), rgba(91, 20, 201, 0.88));
+  color: #ffffff;
+  box-shadow: 0 0 22px rgba(147, 51, 234, 0.55);
+}
+
+.hud-tool-btn:focus-visible,
+.camera-pill:focus-visible,
+.specs-close-btn:focus-visible {
+  outline: 2px solid #e9d5ff;
+  outline-offset: 2px;
+}
+
+/* =========================================================
+   SPECS DRAWER
+   ========================================================= */
+
+.stand3d-specs-drawer {
+  position: absolute;
+  top: 5.2rem;
+  right: clamp(0.85rem, 2vw, 1.35rem);
+  z-index: 12;
+  width: min(330px, calc(100vw - 1.7rem));
+  padding: 1.15rem 1.2rem;
+  border-radius: 20px;
+  border: 1px solid rgba(216, 180, 254, 0.3);
+  background: linear-gradient(
+    165deg,
+    rgba(24, 7, 52, 0.88) 0%,
+    rgba(10, 3, 22, 0.92) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 20px 54px rgba(4, 1, 12, 0.72);
+  animation: drawerFade 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes drawerFade {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.specs-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.specs-eyebrow {
+  display: block;
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: #c084fc;
+}
+
+.specs-title {
+  margin: 0.18rem 0 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.specs-close-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 1px solid rgba(216, 180, 254, 0.26);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f3e8ff;
+  font-size: 0.78rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.specs-close-btn:hover {
+  background: rgba(147, 51, 234, 0.45);
+}
+
+.specs-dims-grid {
+  margin-top: 0.95rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.dim-box {
+  padding: 0.55rem 0.5rem;
+  border-radius: 12px;
+  border: 1px solid rgba(216, 180, 254, 0.2);
+  background: rgba(255, 255, 255, 0.04);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.14rem;
+}
+
+.dim-key {
+  font-size: 0.56rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: rgba(216, 180, 254, 0.65);
+}
+
+.dim-val {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.specs-list {
+  list-style: none;
+  margin: 0.95rem 0 0;
+  padding: 0.85rem 0 0;
+  border-top: 1px solid rgba(216, 180, 254, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.specs-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 300;
+  line-height: 1.42;
+  color: rgba(243, 232, 255, 0.88);
+}
+
+.specs-bullet {
+  color: #c084fc;
+  font-size: 0.72rem;
+  margin-top: 0.1rem;
+  flex-shrink: 0;
+}
+
+/* =========================================================
+   BOTTOM CAMERA PRESETS DOCK
+   ========================================================= */
+
+.stand3d-hud-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  padding: 0 1rem clamp(0.9rem, 2.4vh, 1.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  pointer-events: none;
+}
+
+.stand3d-hint {
+  padding: 0.36rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(216, 180, 254, 0.22);
+  background: rgba(12, 3, 28, 0.68);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: rgba(238, 228, 255, 0.82);
+  text-align: center;
+}
+
+.stand3d-camera-dock {
+  pointer-events: auto;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.38rem;
+  border-radius: 999px;
+  border: 1px solid rgba(216, 180, 254, 0.28);
+  background: rgba(14, 4, 32, 0.78);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 14px 40px rgba(4, 1, 12, 0.65);
+  max-width: 100%;
+}
+
+.camera-pill {
+  padding: 0.52rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: rgba(233, 213, 255, 0.8);
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.camera-pill:hover {
+  color: #ffffff;
+  background: rgba(139, 44, 245, 0.26);
+}
+
+.camera-pill.is-active {
+  color: #ffffff;
+  border-color: rgba(243, 232, 255, 0.62);
+  background: linear-gradient(135deg, #9333ea 0%, #6d20e6 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    0 0 20px rgba(147, 51, 234, 0.58);
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 720px) {
+  .stand3d-brand-chip {
+    padding: 0.48rem 0.78rem;
+    gap: 0.6rem;
+  }
+
+  .stand3d-logo {
+    width: 64px;
+  }
+
+  .stand3d-title {
+    font-size: 0.85rem;
+  }
+
+  .hud-tool-label {
+    display: none;
+  }
+
+  .hud-tool-btn {
+    padding: 0.5rem 0.72rem;
+    font-size: 0.86rem;
+  }
+
+  .stand3d-camera-dock {
+    border-radius: 20px;
+    padding: 0.35rem;
+  }
+
+  .camera-pill {
+    padding: 0.44rem 0.72rem;
+    font-size: 0.68rem;
+  }
+
+  .stand3d-hint {
+    font-size: 0.64rem;
+  }
+}

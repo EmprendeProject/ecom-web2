@@ -1,0 +1,47 @@
+import { lazy, Suspense, useEffect, useState } from 'react'
+import App from './App.jsx'
+
+const Stand3DPage = lazy(() => import('./pages/Stand3DPage.jsx'))
+
+function normalizePath(pathname) {
+  return pathname.replace(/\/+$/, '').toLowerCase() || '/'
+}
+
+export function RootRouter() {
+  const [path, setPath] = useState(() => normalizePath(window.location.pathname))
+
+  useEffect(() => {
+    function handlePopState() {
+      setPath(normalizePath(window.location.pathname))
+    }
+    window.addEventListener('popstate', handlePopState)
+    return () => window.removeEventListener('popstate', handlePopState)
+  }, [])
+
+  if (path === '/stand3d1') {
+    return (
+      <Suspense
+        fallback={
+          <div
+            style={{
+              minHeight: '100svh',
+              display: 'grid',
+              placeItems: 'center',
+              background: '#080212',
+              color: '#e9d5ff',
+              fontFamily: "'Space Grotesk', system-ui, sans-serif",
+              letterSpacing: '0.2em',
+              fontSize: '0.8rem',
+            }}
+          >
+            CARGANDO VISOR 3D...
+          </div>
+        }
+      >
+        <Stand3DPage />
+      </Suspense>
+    )
+  }
+
+  return <App />
+}
