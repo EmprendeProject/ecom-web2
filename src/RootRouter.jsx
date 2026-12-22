@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useState } from 'react'
 import App from './App.jsx'
 
 const Stand3DPage = lazy(() => import('./pages/Stand3DPage.jsx'))
+const BisnesPodcastPage = lazy(() => import('./pages/BisnesPodcastPage.jsx'))
 
 function normalizePath(pathname) {
   return pathname.replace(/\/+$/, '').toLowerCase() || '/'
@@ -39,6 +40,14 @@ export function RootRouter() {
         }
       >
         <Stand3DPage />
+      </Suspense>
+    )
+  }
+
+  if (path === '/bisnes' || path === '/bisnespodcast') {
+    return (
+      <Suspense fallback={<div style={{ minHeight: '100svh', background: '#000' }} />}>
+        <BisnesPodcastPage />
       </Suspense>
     )
   }
