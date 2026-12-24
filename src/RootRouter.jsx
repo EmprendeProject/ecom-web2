@@ -3,6 +3,7 @@ import App from './App.jsx'
 
 const Stand3DPage = lazy(() => import('./pages/Stand3DPage.jsx'))
 const BisnesPodcastPage = lazy(() => import('./pages/BisnesPodcastPage.jsx'))
+const EntradasPage = lazy(() => import('./pages/EntradasPage.jsx'))
 
 function normalizePath(pathname) {
   return pathname.replace(/\/+$/, '').toLowerCase() || '/'
@@ -48,6 +49,31 @@ export function RootRouter() {
     return (
       <Suspense fallback={<div style={{ minHeight: '100svh', background: '#000' }} />}>
         <BisnesPodcastPage />
+      </Suspense>
+    )
+  }
+
+  if (path === '/entradas') {
+    return (
+      <Suspense
+        fallback={
+          <div
+            style={{
+              minHeight: '100svh',
+              display: 'grid',
+              placeItems: 'center',
+              background: '#080212',
+              color: '#e9d5ff',
+              fontFamily: "'Space Grotesk', system-ui, sans-serif",
+              letterSpacing: '0.2em',
+              fontSize: '0.8rem',
+            }}
+          >
+            CARGANDO ENTRADAS...
+          </div>
+        }
+      >
+        <EntradasPage />
       </Suspense>
     )
   }
