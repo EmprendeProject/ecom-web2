@@ -491,32 +491,32 @@ export default function EntradasPage() {
           </div>
         </section>
 
-        {/* 2. ASÍ SE VIVIÓ ECOM 2026 — Negro puro cinematográfico */}
-        <section id="ecom-2026" className="ent-section ent-band-black" aria-labelledby="ent-recap-title">
-          <div className="ent-container ent-narrow" data-reveal>
-            <header className="ent-section-header">
-              <h2 id="ent-recap-title" className="ent-section-title">
-                <span>ASÍ SE VIVIÓ</span>{' '}
-                <span className="foil-sticker foil-sticker-sm ent-inline-sticker">
-                  <span className="foil-sticker-shine" aria-hidden="true" />
-                  <span className="foil-sticker-peel" aria-hidden="true" />
-                  <span className="foil-sticker-text">ECOM 2026</span>
-                </span>
-              </h2>
-            </header>
-
-            <div className="ent-media-stage ent-recap-stage">
-              <video
-                className="ent-recap-video"
-                src={recapGifVideo}
-                autoPlay
-                loop
-                muted
-                playsInline
-                preload="metadata"
-                aria-label="Así se vivió eCOM 2026"
-              />
-            </div>
+        {/* 2. ASÍ SE VIVIÓ ECOM 2026 — Video full-bleed de borde a borde */}
+        <section
+          id="ecom-2026"
+          className="ent-section ent-recap-fullbleed"
+          aria-labelledby="ent-recap-title"
+        >
+          <video
+            className="ent-recap-video"
+            src={recapGifVideo}
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="metadata"
+            aria-label="Así se vivió eCOM 2026"
+          />
+          <div className="ent-recap-vignette" aria-hidden="true" />
+          <div className="ent-container ent-recap-overlay" data-reveal>
+            <h2 id="ent-recap-title" className="ent-section-title ent-recap-title">
+              <span>ASÍ SE VIVIÓ</span>{' '}
+              <span className="foil-sticker foil-sticker-sm ent-inline-sticker">
+                <span className="foil-sticker-shine" aria-hidden="true" />
+                <span className="foil-sticker-peel" aria-hidden="true" />
+                <span className="foil-sticker-text">ECOM 2026</span>
+              </span>
+            </h2>
           </div>
         </section>
 

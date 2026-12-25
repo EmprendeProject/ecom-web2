@@ -581,24 +581,57 @@
   }
 }
 
-/* ---------- 2. RECAP 2026 ---------- */
+/* ---------- 2. RECAP 2026 (FULL-BLEED DE BORDE A BORDE) ---------- */
 
-.ent-recap-stage {
-  width: min(360px, 100%);
-  aspect-ratio: 9 / 16;
-  margin-inline: auto;
-  border-style: solid;
-  border-color: rgba(216, 180, 254, 0.36);
-  background: #080212;
+.ent-recap-fullbleed {
+  padding: 0;
+  width: 100%;
+  min-height: clamp(540px, 88svh, 760px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  background: #000000;
+  border-top: 1px solid rgba(192, 132, 252, 0.22);
+  border-bottom: 1px solid rgba(192, 132, 252, 0.2);
 }
 
 .ent-recap-video {
   position: absolute;
   inset: 0;
+  z-index: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 44%;
   display: block;
+}
+
+.ent-recap-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.84) 0%,
+    rgba(0, 0, 0, 0.36) 24%,
+    rgba(0, 0, 0, 0.04) 54%,
+    rgba(0, 0, 0, 0.72) 100%
+  );
+}
+
+.ent-recap-overlay {
+  padding-top: clamp(34px, 6.5vw, 60px);
+  padding-bottom: 32px;
+  display: flex;
+  justify-content: center;
+  text-align: center;
+}
+
+.ent-recap-title {
+  text-shadow:
+    0 4px 28px rgba(0, 0, 0, 0.92),
+    0 0 24px rgba(168, 85, 247, 0.55);
 }
 
 /* ---------- 3. ESTO ES PARA TI SI... (TABLA EDITORIAL) ---------- */
