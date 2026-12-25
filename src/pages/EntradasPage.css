@@ -510,6 +510,8 @@
 }
 
 .ent-cta-wrap {
+  position: relative;
+  z-index: 4;
   display: flex;
   justify-content: center;
 }
