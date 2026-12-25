@@ -293,6 +293,15 @@ export default function BisnesPodcastPage() {
   usePageHead()
   useRevealOnScroll(rootRef)
 
+  useEffect(() => {
+    const src = 'https://player.vimeo.com/api/player.js'
+    if (document.querySelector(`script[src="${src}"]`)) return
+    const script = document.createElement('script')
+    script.src = src
+    script.async = true
+    document.body.appendChild(script)
+  }, [])
+
   return (
     <div className="bz-page" ref={rootRef}>
       <header className="bz-header">
@@ -552,10 +561,10 @@ export default function BisnesPodcastPage() {
                     </div>
                     <div className="bz-video-frame">
                       <iframe
-                        src={`https://player.vimeo.com/video/${video.id}?title=0&byline=0&portrait=0&badge=0&dnt=1&color=ffffff`}
+                        src={`https://player.vimeo.com/video/${video.id}?badge=0&autopause=0&player_id=0&app_id=58479&playsinline=1&title=0&byline=0&portrait=0&dnt=1&transparent=0&color=ffffff`}
                         title={`bisne$ podcast — ${video.title}`}
-                        loading="lazy"
-                        allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media"
+                        allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+                        referrerPolicy="strict-origin-when-cross-origin"
                         allowFullScreen
                       />
                     </div>

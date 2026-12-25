@@ -6,7 +6,7 @@ import './EntradasPage.css'
 
 // Video provisional del VSL de entradas (Vimeo 1257398166). Reemplazar por el VSL definitivo cuando esté listo.
 const SALES_VIDEO_EMBED_URL =
-  'https://player.vimeo.com/video/1257398166?playsinline=1&title=0&byline=0&portrait=0&badge=0&dnt=1&color=9333ea'
+  'https://player.vimeo.com/video/1257398166?badge=0&autopause=0&player_id=0&app_id=58479&playsinline=1&title=0&byline=0&portrait=0&dnt=1&transparent=0&color=9333ea'
 
 // Enlaces opcionales de pasarela de pago por tipo de entrada.
 // Si alguno queda vacío, el botón "COMPRAR" abre el modal de reserva con el resumen de la entrada.
@@ -337,6 +337,15 @@ export default function EntradasPage() {
   useEntradasHead()
   useRevealOnScroll(rootRef)
 
+  useEffect(() => {
+    const src = 'https://player.vimeo.com/api/player.js'
+    if (document.querySelector(`script[src="${src}"]`)) return
+    const script = document.createElement('script')
+    script.src = src
+    script.async = true
+    document.body.appendChild(script)
+  }, [])
+
   const activeStage = STAGES[activeStageIndex]
 
   function stepStage(delta) {
@@ -417,24 +426,28 @@ export default function EntradasPage() {
             </h1>
 
             {/* Video de venta (provisional) */}
-            <div className={`ent-media-stage ent-sales-video ${SALES_VIDEO_EMBED_URL ? 'has-video' : ''}`}>
-              {SALES_VIDEO_EMBED_URL ? (
-                <iframe
-                  src={SALES_VIDEO_EMBED_URL}
-                  title="Video de presentación eCOM® 2027"
-                  allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
-                  referrerPolicy="strict-origin-when-cross-origin"
-                  allowFullScreen
-                />
-              ) : (
-                <div className="ent-media-placeholder">
-                  <div className="ent-play-orb" aria-hidden="true">
-                    <PlayTriangleIcon />
+            <div className={`ent-vsl-shell ${SALES_VIDEO_EMBED_URL ? 'has-video' : ''}`}>
+              <div className="ent-vsl-ratio">
+                {SALES_VIDEO_EMBED_URL ? (
+                  <iframe
+                    src={SALES_VIDEO_EMBED_URL}
+                    title="Video de presentación eCOM® 2027"
+                    allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    allowFullScreen
+                  />
+                ) : (
+                  <div className="ent-media-placeholder">
+                    <div className="ent-play-orb" aria-hidden="true">
+                      <PlayTriangleIcon />
+                    </div>
+                    <p className="ent-placeholder-label">Espacio para el video de venta</p>
+                    <span className="ent-placeholder-sub">
+                      Video oficial de lanzamiento · eCOM® 2027
+                    </span>
                   </div>
-                  <p className="ent-placeholder-label">Espacio para el video de venta</p>
-                  <span className="ent-placeholder-sub">Video oficial de lanzamiento · eCOM® 2027</span>
-                </div>
-              )}
+                )}
+              </div>
             </div>
 
             <div className="ent-cta-wrap">
