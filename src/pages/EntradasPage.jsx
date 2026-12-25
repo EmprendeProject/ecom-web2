@@ -16,14 +16,42 @@ const CHECKOUT_URLS = {
   vip: '',
 }
 
-const AUDIENCE_PILLS = [
-  'Si haces marketing',
-  'Si eres dueño de negocio',
-  'Si eres emprendedor',
-  'Si eres community manager',
-  'Si amas el mundo del ecommerce',
-  'Si tienes un negocio físico',
-  'Si tienes una tienda online',
+const AUDIENCE_PROFILES = [
+  {
+    num: '01',
+    title: 'Si haces marketing',
+    detail: 'Publicidad digital, Meta Ads y estrategias probadas para escalar resultados.',
+  },
+  {
+    num: '02',
+    title: 'Si eres dueño de negocio',
+    detail: 'Automatización, tecnología y sistemas para llevar tu empresa al siguiente nivel.',
+  },
+  {
+    num: '03',
+    title: 'Si eres emprendedor',
+    detail: 'Hoja de ruta práctica, referentes reales y oportunidades para impulsar tu proyecto.',
+  },
+  {
+    num: '04',
+    title: 'Si eres community manager',
+    detail: 'Creación de contenido estratégico, tendencias y tácticas que sí convierten.',
+  },
+  {
+    num: '05',
+    title: 'Si amas el mundo del ecommerce',
+    detail: 'Inteligencia artificial aplicada, casos reales y networking con todo el ecosistema.',
+  },
+  {
+    num: '06',
+    title: 'Si tienes un negocio físico',
+    detail: 'Claves para digitalizar tu operación y vender por internet de forma rentable.',
+  },
+  {
+    num: '07',
+    title: 'Si tienes una tienda online',
+    detail: 'Optimización de ventas, tráfico y procesos para multiplicar tu facturación.',
+  },
 ]
 
 const TICKETS = [
@@ -490,20 +518,46 @@ export default function EntradasPage() {
           </div>
         </section>
 
-        {/* 3. ESTO ES PARA TI */}
+        {/* 3. ESTO ES PARA TI SI... */}
         <section id="para-ti" className="ent-section" aria-labelledby="ent-audience-title">
           <div className="ent-container ent-narrow" data-reveal>
             <header className="ent-section-header">
               <h2 id="ent-audience-title" className="ent-section-title">
-                ESTO ES <span className="ent-accent-text">PARA TI</span>
+                ESTO ES <span className="ent-accent-text">PARA TI SI...</span>
               </h2>
             </header>
 
-            <ul className="ent-audience-pills">
-              {AUDIENCE_PILLS.map((label) => (
-                <li key={label}>{label}</li>
-              ))}
-            </ul>
+            <div className="ent-fit-board">
+              <div className="ent-fit-head" aria-hidden="true">
+                <span>#</span>
+                <span>PERFIL DEL ASISTENTE</span>
+                <span className="ent-fit-head-right">ES PARA TI</span>
+              </div>
+
+              <ul className="ent-fit-rows">
+                {AUDIENCE_PROFILES.map((item) => (
+                  <li key={item.num} className="ent-fit-row">
+                    <span className="ent-fit-num">{item.num}</span>
+                    <div className="ent-fit-text">
+                      <strong>{item.title}</strong>
+                      <span>{item.detail}</span>
+                    </div>
+                    <span className="ent-fit-check" aria-label="Aplica">
+                      <CheckIcon />
+                    </span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="ent-fit-footer">
+                <p>
+                  <span>✦</span> Si te identificaste con al menos uno, tu lugar está en eCOM® 2027.
+                </p>
+                <a href="#entradas" className="ent-fit-jump">
+                  Elegir entrada ↓
+                </a>
+              </div>
+            </div>
           </div>
         </section>
 
