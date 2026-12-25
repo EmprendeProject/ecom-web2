@@ -425,11 +425,6 @@ export default function EntradasPage() {
               <EcomLogo className="ent-hero-logo" />
             </a>
 
-            <div className="status-pill ent-pill">
-              <span className="status-dot" aria-hidden="true" />
-              <span>EDICIÓN 2027 · ETAPA FUNDADORES</span>
-            </div>
-
             <h1 id="ent-hero-title" className="ent-hero-title">
               <span>EL EVENTO MÁS GRANDE DE</span>
               <span>
