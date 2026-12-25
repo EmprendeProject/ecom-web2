@@ -1,8 +1,10 @@
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import recapGifVideo from '../assets/gif-ecom-web-ligero.mp4'
 import { EcomLogo } from '../components/EcomLogo'
 import { PlasmaBackdrop } from '../components/PlasmaBackdrop'
 import './EntradasPage.css'
+
+const LiderVenue3D = lazy(() => import('../components/LiderVenue3D.jsx'))
 
 // Video provisional del VSL de entradas (Vimeo 1257398166). Reemplazar por el VSL definitivo cuando esté listo.
 const SALES_VIDEO_EMBED_URL =
@@ -466,6 +468,11 @@ export default function EntradasPage() {
                 </span>
               </a>
             </div>
+
+            {/* Animación 3D transparente: CC Líder + logo eCOM 2027 */}
+            <Suspense fallback={<div className="lider3d-fallback" aria-hidden="true" />}>
+              <LiderVenue3D />
+            </Suspense>
 
             {/* Tarjeta Dónde / Cuándo */}
             <div className="ent-logistics" aria-label="Lugar y fecha del evento">
