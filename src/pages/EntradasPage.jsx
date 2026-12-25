@@ -491,8 +491,8 @@ export default function EntradasPage() {
           </div>
         </section>
 
-        {/* 2. ASÍ SE VIVIÓ ECOM 2026 */}
-        <section id="ecom-2026" className="ent-section ent-band-plum" aria-labelledby="ent-recap-title">
+        {/* 2. ASÍ SE VIVIÓ ECOM 2026 — Negro puro cinematográfico */}
+        <section id="ecom-2026" className="ent-section ent-band-black" aria-labelledby="ent-recap-title">
           <div className="ent-container ent-narrow" data-reveal>
             <header className="ent-section-header">
               <h2 id="ent-recap-title" className="ent-section-title">
@@ -520,8 +520,8 @@ export default function EntradasPage() {
           </div>
         </section>
 
-        {/* 3. ESTO ES PARA TI SI... */}
-        <section id="para-ti" className="ent-section ent-band-void" aria-labelledby="ent-audience-title">
+        {/* 3. ESTO ES PARA TI SI... — Aurora púrpura animada + ruido */}
+        <section id="para-ti" className="ent-section ent-band-aurora" aria-labelledby="ent-audience-title">
           <div className="ent-container ent-narrow" data-reveal>
             <header className="ent-section-header">
               <h2 id="ent-audience-title" className="ent-section-title">
@@ -563,8 +563,8 @@ export default function EntradasPage() {
           </div>
         </section>
 
-        {/* 4. ELIGE TU ENTRADA — 3 BOLETOS CON BORDES PERFORADOS */}
-        <section id="entradas" className="ent-section ent-tickets-section ent-band-violet" aria-labelledby="ent-tickets-title">
+        {/* 4. ELIGE TU ENTRADA — Escenario violeta con haces animados + ruido */}
+        <section id="entradas" className="ent-section ent-tickets-section ent-band-stage" aria-labelledby="ent-tickets-title">
           <div className="ent-container" data-reveal>
             <header className="ent-section-header">
               <h2 id="ent-tickets-title" className="ent-section-title">
@@ -630,8 +630,8 @@ export default function EntradasPage() {
           </div>
         </section>
 
-        {/* 5. LO QUE DIJO LA GENTE */}
-        <section id="testimonios" className="ent-section ent-band-light" aria-labelledby="ent-testimonials-title">
+        {/* 5. LO QUE DIJO LA GENTE — Negro puro con retícula sutil */}
+        <section id="testimonios" className="ent-section ent-band-black-grid" aria-labelledby="ent-testimonials-title">
           <div className="ent-container" data-reveal>
             <header className="ent-section-header">
               <h2 id="ent-testimonials-title" className="ent-section-title">
@@ -653,8 +653,8 @@ export default function EntradasPage() {
           </div>
         </section>
 
-        {/* 6. QUÉ INCLUYE CADA ENTRADA — CARRUSEL INTERACTIVO DE 4 ETAPAS */}
-        <section id="comparativa" className="ent-section ent-band-obsidian" aria-labelledby="ent-compare-title">
+        {/* 6. QUÉ INCLUYE CADA ENTRADA — Onda plasma púrpura animada + ruido */}
+        <section id="comparativa" className="ent-section ent-band-pulse" aria-labelledby="ent-compare-title">
           <div className="ent-container" data-reveal>
             <header className="ent-section-header">
               <h2 id="ent-compare-title" className="ent-section-title">
@@ -799,8 +799,8 @@ export default function EntradasPage() {
           </div>
         </section>
 
-        {/* 7. PREGUNTAS FRECUENTES + CTA FINAL */}
-        <section id="faq" className="ent-section ent-faq-section ent-band-closing" aria-labelledby="ent-faq-title">
+        {/* 7. PREGUNTAS FRECUENTES + CTA FINAL — Negro con horizonte violeta vivo */}
+        <section id="faq" className="ent-section ent-faq-section ent-band-horizon" aria-labelledby="ent-faq-title">
           <div className="ent-container ent-narrow" data-reveal>
             <header className="ent-section-header">
               <h2 id="ent-faq-title" className="ent-section-title">

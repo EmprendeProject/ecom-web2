@@ -94,73 +94,188 @@
 
 .ent-section {
   position: relative;
-  padding: clamp(60px, 8.5vw, 104px) 0;
+  padding: clamp(64px, 8.5vw, 108px) 0;
+  overflow: hidden;
+  isolation: isolate;
 }
 
-/* Bandas de color alternadas para diferenciar claramente cada área */
-.ent-band-plum {
-  background:
-    radial-gradient(70% 55% at 50% 48%, rgba(124, 42, 232, 0.22) 0%, transparent 72%),
-    linear-gradient(180deg, #160730 0%, #110426 100%);
-  border-top: 1px solid rgba(216, 180, 254, 0.16);
-  border-bottom: 1px solid rgba(216, 180, 254, 0.12);
+.ent-section > .ent-container {
+  position: relative;
+  z-index: 2;
 }
 
-.ent-band-void {
-  background:
-    radial-gradient(60% 40% at 50% 0%, rgba(124, 42, 232, 0.12) 0%, transparent 70%),
-    #05010d;
+/* Textura de ruido tipo airbrush / film-grain para secciones violeta */
+.ent-band-aurora::after,
+.ent-band-stage::after,
+.ent-band-pulse::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.22;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-.ent-band-violet {
+/* 2. Negro puro cinematográfico (#ecom-2026) */
+.ent-band-black {
   background:
-    radial-gradient(80% 50% at 50% 18%, rgba(168, 85, 247, 0.24) 0%, transparent 68%),
-    #21094a;
+    radial-gradient(52% 46% at 50% 56%, rgba(124, 42, 232, 0.24) 0%, rgba(10, 2, 24, 0.4) 48%, #000000 76%),
+    #000000;
+  border-top: 1px solid rgba(192, 132, 252, 0.2);
+  border-bottom: 1px solid rgba(192, 132, 252, 0.16);
+}
+
+/* 3. Aurora púrpura animada + ruido (#para-ti) */
+.ent-band-aurora {
+  background: linear-gradient(180deg, #0d0320 0%, #150634 52%, #0b021a 100%);
+  border-bottom: 1px solid rgba(192, 132, 252, 0.16);
+}
+
+.ent-band-aurora::before {
+  content: '';
+  position: absolute;
+  inset: -30%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(36% 32% at 22% 30%, rgba(147, 51, 234, 0.44) 0%, transparent 72%),
+    radial-gradient(38% 34% at 78% 68%, rgba(124, 42, 232, 0.42) 0%, transparent 72%),
+    radial-gradient(28% 28% at 54% 48%, rgba(192, 132, 252, 0.2) 0%, transparent 70%);
+  filter: blur(36px);
+  will-change: transform;
+  animation: entAuroraDrift 16s ease-in-out infinite alternate;
+}
+
+@keyframes entAuroraDrift {
+  0% {
+    transform: translate3d(-4%, -3%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4%, 3%, 0) scale(1.08);
+  }
+  100% {
+    transform: translate3d(-2%, 5%, 0) scale(1.03);
+  }
+}
+
+/* 4. Escenario violeta con haces de luz animados + ruido (#entradas) */
+.ent-band-stage {
+  background: #180638;
   border-top: 1px solid rgba(216, 180, 254, 0.24);
-  border-bottom: 1px solid rgba(216, 180, 254, 0.22);
+  border-bottom: 1px solid rgba(216, 180, 254, 0.2);
 }
 
-.ent-band-light {
-  background: linear-gradient(180deg, #f7f3ff 0%, #ebe3ff 100%);
-  color: #13052b;
-  border-top: 1px solid rgba(255, 255, 255, 0.85);
-  border-bottom: 1px solid rgba(124, 42, 232, 0.18);
-}
-
-.ent-band-light .ent-section-title {
-  color: #13052b;
-  text-shadow: none;
-}
-
-.ent-band-light .ent-testimonial-photo {
-  border-color: rgba(124, 42, 232, 0.34);
+.ent-band-stage::before {
+  content: '';
+  position: absolute;
+  inset: -25%;
+  z-index: 0;
+  pointer-events: none;
   background:
-    radial-gradient(80% 60% at 50% 25%, rgba(124, 42, 232, 0.08), rgba(255, 255, 255, 0.85)),
-    #ffffff;
-  color: #5b21b6;
-  box-shadow: 0 12px 28px rgba(45, 16, 98, 0.08);
+    conic-gradient(
+      from 175deg at 20% 0%,
+      transparent 0deg,
+      rgba(168, 85, 247, 0.34) 16deg,
+      transparent 38deg
+    ),
+    conic-gradient(
+      from 165deg at 80% 0%,
+      transparent 0deg,
+      rgba(192, 132, 252, 0.28) 14deg,
+      transparent 36deg
+    ),
+    radial-gradient(62% 38% at 50% 8%, rgba(147, 51, 234, 0.42) 0%, transparent 72%);
+  filter: blur(26px);
+  will-change: transform, opacity;
+  animation: entStageSweep 14s ease-in-out infinite alternate;
 }
 
-.ent-band-light .ent-testimonial-quote {
-  color: #241046;
-  font-weight: 500;
+@keyframes entStageSweep {
+  0% {
+    transform: translate3d(-3%, 0, 0) rotate(-1.5deg) scale(1);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(3%, 2%, 0) rotate(1.5deg) scale(1.06);
+    opacity: 1;
+  }
 }
 
-.ent-band-light .ent-testimonial-author {
-  color: #6d1ee8;
+/* 5. Negro puro con micro-retícula violeta (#testimonios) */
+.ent-band-black-grid {
+  background-color: #000000;
+  background-image:
+    radial-gradient(rgba(168, 85, 247, 0.16) 1px, transparent 1px),
+    radial-gradient(60% 45% at 50% 0%, rgba(124, 42, 232, 0.14) 0%, transparent 72%);
+  background-size: 26px 26px, 100% 100%;
+  border-bottom: 1px solid rgba(192, 132, 252, 0.16);
 }
 
-.ent-band-obsidian {
+/* 6. Onda plasma púrpura animada + ruido (#comparativa) */
+.ent-band-pulse {
+  background: linear-gradient(180deg, #0c021e 0%, #170638 50%, #090216 100%);
+  border-bottom: 1px solid rgba(192, 132, 252, 0.16);
+}
+
+.ent-band-pulse::before {
+  content: '';
+  position: absolute;
+  inset: -20%;
+  z-index: 0;
+  pointer-events: none;
   background:
-    radial-gradient(75% 42% at 50% 0%, rgba(124, 42, 232, 0.2) 0%, transparent 66%),
-    linear-gradient(180deg, #090216 0%, #0d0320 100%);
+    radial-gradient(56% 24% at 50% 24%, rgba(168, 85, 247, 0.36) 0%, transparent 74%),
+    radial-gradient(48% 28% at 24% 72%, rgba(124, 42, 232, 0.32) 0%, transparent 72%),
+    radial-gradient(44% 26% at 80% 62%, rgba(147, 51, 234, 0.28) 0%, transparent 72%);
+  filter: blur(34px);
+  will-change: transform, opacity;
+  animation: entPlasmaPulse 13s ease-in-out infinite alternate;
 }
 
-.ent-band-closing {
+@keyframes entPlasmaPulse {
+  0% {
+    transform: translate3d(0, -3%, 0) scale(0.98);
+    opacity: 0.78;
+  }
+  50% {
+    transform: translate3d(3%, 2%, 0) scale(1.07);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(-3%, 4%, 0) scale(1.02);
+    opacity: 0.88;
+  }
+}
+
+/* 7. Negro profundo con horizonte violeta animado al cierre (#faq) */
+.ent-band-horizon {
+  background: #020007;
+}
+
+.ent-band-horizon::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
   background:
-    radial-gradient(70% 50% at 50% 20%, rgba(124, 42, 232, 0.22) 0%, transparent 70%),
-    linear-gradient(180deg, #180736 0%, #100424 65%, #080212 100%);
-  border-top: 1px solid rgba(216, 180, 254, 0.18);
+    radial-gradient(74% 46% at 50% 100%, rgba(124, 42, 232, 0.42) 0%, rgba(76, 17, 168, 0.16) 44%, transparent 74%),
+    radial-gradient(42% 28% at 50% 94%, rgba(192, 132, 252, 0.26) 0%, transparent 68%);
+  will-change: transform, opacity;
+  animation: entHorizonBreathe 10s ease-in-out infinite alternate;
+}
+
+@keyframes entHorizonBreathe {
+  0% {
+    transform: scaleY(0.95);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scaleY(1.06);
+    opacity: 1;
+  }
 }
 
 .ent-section-header {
@@ -697,7 +812,7 @@
   --t-muted: rgba(15, 7, 32, 0.62);
   --t-accent: #7c2ae8;
   --t-bar: linear-gradient(90deg, #93c5fd, #c084fc);
-  --t-notch: #21094a;
+  --t-notch: #180638;
 
   position: relative;
   display: flex;
@@ -1405,11 +1520,12 @@
 .ent-footer {
   position: relative;
   z-index: 2;
+  background: #000000;
   display: grid;
   justify-items: center;
   gap: 12px;
   padding: 36px 20px 48px;
-  border-top: 1px solid rgba(216, 180, 254, 0.12);
+  border-top: 1px solid rgba(216, 180, 254, 0.14);
   text-align: center;
   font-size: 0.8rem;
   color: var(--ent-muted);
@@ -1551,6 +1667,13 @@
     opacity: 1;
     transform: none;
     transition: none;
+  }
+
+  .ent-band-aurora::before,
+  .ent-band-stage::before,
+  .ent-band-pulse::before,
+  .ent-band-horizon::before {
+    animation: none;
   }
 
   .ent-ticket:hover,
