@@ -93,7 +93,74 @@
 }
 
 .ent-section {
-  padding: clamp(56px, 8vw, 96px) 0;
+  position: relative;
+  padding: clamp(60px, 8.5vw, 104px) 0;
+}
+
+/* Bandas de color alternadas para diferenciar claramente cada área */
+.ent-band-plum {
+  background:
+    radial-gradient(70% 55% at 50% 48%, rgba(124, 42, 232, 0.22) 0%, transparent 72%),
+    linear-gradient(180deg, #160730 0%, #110426 100%);
+  border-top: 1px solid rgba(216, 180, 254, 0.16);
+  border-bottom: 1px solid rgba(216, 180, 254, 0.12);
+}
+
+.ent-band-void {
+  background:
+    radial-gradient(60% 40% at 50% 0%, rgba(124, 42, 232, 0.12) 0%, transparent 70%),
+    #05010d;
+}
+
+.ent-band-violet {
+  background:
+    radial-gradient(80% 50% at 50% 18%, rgba(168, 85, 247, 0.24) 0%, transparent 68%),
+    #21094a;
+  border-top: 1px solid rgba(216, 180, 254, 0.24);
+  border-bottom: 1px solid rgba(216, 180, 254, 0.22);
+}
+
+.ent-band-light {
+  background: linear-gradient(180deg, #f7f3ff 0%, #ebe3ff 100%);
+  color: #13052b;
+  border-top: 1px solid rgba(255, 255, 255, 0.85);
+  border-bottom: 1px solid rgba(124, 42, 232, 0.18);
+}
+
+.ent-band-light .ent-section-title {
+  color: #13052b;
+  text-shadow: none;
+}
+
+.ent-band-light .ent-testimonial-photo {
+  border-color: rgba(124, 42, 232, 0.34);
+  background:
+    radial-gradient(80% 60% at 50% 25%, rgba(124, 42, 232, 0.08), rgba(255, 255, 255, 0.85)),
+    #ffffff;
+  color: #5b21b6;
+  box-shadow: 0 12px 28px rgba(45, 16, 98, 0.08);
+}
+
+.ent-band-light .ent-testimonial-quote {
+  color: #241046;
+  font-weight: 500;
+}
+
+.ent-band-light .ent-testimonial-author {
+  color: #6d1ee8;
+}
+
+.ent-band-obsidian {
+  background:
+    radial-gradient(75% 42% at 50% 0%, rgba(124, 42, 232, 0.2) 0%, transparent 66%),
+    linear-gradient(180deg, #090216 0%, #0d0320 100%);
+}
+
+.ent-band-closing {
+  background:
+    radial-gradient(70% 50% at 50% 20%, rgba(124, 42, 232, 0.22) 0%, transparent 70%),
+    linear-gradient(180deg, #180736 0%, #100424 65%, #080212 100%);
+  border-top: 1px solid rgba(216, 180, 254, 0.18);
 }
 
 .ent-section-header {
@@ -630,7 +697,7 @@
   --t-muted: rgba(15, 7, 32, 0.62);
   --t-accent: #7c2ae8;
   --t-bar: linear-gradient(90deg, #93c5fd, #c084fc);
-  --t-notch: #0c041b;
+  --t-notch: #21094a;
 
   position: relative;
   display: flex;

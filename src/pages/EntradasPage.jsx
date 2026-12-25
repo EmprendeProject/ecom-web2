@@ -492,7 +492,7 @@ export default function EntradasPage() {
         </section>
 
         {/* 2. ASÍ SE VIVIÓ ECOM 2026 */}
-        <section id="ecom-2026" className="ent-section" aria-labelledby="ent-recap-title">
+        <section id="ecom-2026" className="ent-section ent-band-plum" aria-labelledby="ent-recap-title">
           <div className="ent-container ent-narrow" data-reveal>
             <header className="ent-section-header">
               <h2 id="ent-recap-title" className="ent-section-title">
@@ -521,7 +521,7 @@ export default function EntradasPage() {
         </section>
 
         {/* 3. ESTO ES PARA TI SI... */}
-        <section id="para-ti" className="ent-section" aria-labelledby="ent-audience-title">
+        <section id="para-ti" className="ent-section ent-band-void" aria-labelledby="ent-audience-title">
           <div className="ent-container ent-narrow" data-reveal>
             <header className="ent-section-header">
               <h2 id="ent-audience-title" className="ent-section-title">
@@ -564,7 +564,7 @@ export default function EntradasPage() {
         </section>
 
         {/* 4. ELIGE TU ENTRADA — 3 BOLETOS CON BORDES PERFORADOS */}
-        <section id="entradas" className="ent-section ent-tickets-section" aria-labelledby="ent-tickets-title">
+        <section id="entradas" className="ent-section ent-tickets-section ent-band-violet" aria-labelledby="ent-tickets-title">
           <div className="ent-container" data-reveal>
             <header className="ent-section-header">
               <h2 id="ent-tickets-title" className="ent-section-title">
@@ -631,7 +631,7 @@ export default function EntradasPage() {
         </section>
 
         {/* 5. LO QUE DIJO LA GENTE */}
-        <section id="testimonios" className="ent-section" aria-labelledby="ent-testimonials-title">
+        <section id="testimonios" className="ent-section ent-band-light" aria-labelledby="ent-testimonials-title">
           <div className="ent-container" data-reveal>
             <header className="ent-section-header">
               <h2 id="ent-testimonials-title" className="ent-section-title">
@@ -654,7 +654,7 @@ export default function EntradasPage() {
         </section>
 
         {/* 6. QUÉ INCLUYE CADA ENTRADA — CARRUSEL INTERACTIVO DE 4 ETAPAS */}
-        <section id="comparativa" className="ent-section" aria-labelledby="ent-compare-title">
+        <section id="comparativa" className="ent-section ent-band-obsidian" aria-labelledby="ent-compare-title">
           <div className="ent-container" data-reveal>
             <header className="ent-section-header">
               <h2 id="ent-compare-title" className="ent-section-title">
@@ -800,7 +800,7 @@ export default function EntradasPage() {
         </section>
 
         {/* 7. PREGUNTAS FRECUENTES + CTA FINAL */}
-        <section id="faq" className="ent-section ent-faq-section" aria-labelledby="ent-faq-title">
+        <section id="faq" className="ent-section ent-faq-section ent-band-closing" aria-labelledby="ent-faq-title">
           <div className="ent-container ent-narrow" data-reveal>
             <header className="ent-section-header">
               <h2 id="ent-faq-title" className="ent-section-title">
