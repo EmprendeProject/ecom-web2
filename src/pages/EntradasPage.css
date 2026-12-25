@@ -403,7 +403,21 @@
 /* ---------- 2. RECAP 2026 ---------- */
 
 .ent-recap-stage {
+  width: min(360px, 100%);
+  aspect-ratio: 9 / 16;
   margin-inline: auto;
+  border-style: solid;
+  border-color: rgba(216, 180, 254, 0.36);
+  background: #080212;
+}
+
+.ent-recap-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 /* ---------- 3. ESTO ES PARA TI ---------- */

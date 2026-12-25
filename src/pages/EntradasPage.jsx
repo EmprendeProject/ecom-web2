@@ -1,14 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
+import recapGifVideo from '../assets/gif-ecom-web-ligero.mp4'
 import { EcomLogo } from '../components/EcomLogo'
 import { PlasmaBackdrop } from '../components/PlasmaBackdrop'
 import './EntradasPage.css'
 
 // URL opcional del video de venta (Vimeo o YouTube embed). Si está vacía se muestra el espacio reservado.
 const SALES_VIDEO_EMBED_URL = ''
-
-// Video oficial de eCOM 2026 ya existente en el proyecto (se carga solo al pulsar reproducir).
-const RECAP_2026_EMBED_URL =
-  'https://player.vimeo.com/video/1246927283?h=cde4f5798c&autoplay=1&playsinline=1&badge=0&title=0&byline=0&portrait=0&dnt=1&color=9333ea'
 
 // Enlaces opcionales de pasarela de pago por tipo de entrada.
 // Si alguno queda vacío, el botón "COMPRAR" abre el modal de reserva con el resumen de la entrada.
@@ -334,7 +331,6 @@ export default function EntradasPage() {
   const rootRef = useRef(null)
   const touchStartXRef = useRef(null)
   const [activeStageIndex, setActiveStageIndex] = useState(0)
-  const [playRecap, setPlayRecap] = useState(false)
   const [selectedTicket, setSelectedTicket] = useState(null)
 
   useEntradasHead()
@@ -481,31 +477,16 @@ export default function EntradasPage() {
             </header>
 
             <div className="ent-media-stage ent-recap-stage">
-              {playRecap ? (
-                <iframe
-                  src={RECAP_2026_EMBED_URL}
-                  title="Así se vivió eCOM 2026"
-                  allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media"
-                  allowFullScreen
-                />
-              ) : (
-                <button
-                  type="button"
-                  className="ent-media-placeholder ent-media-trigger"
-                  onClick={() => setPlayRecap(true)}
-                  aria-label="Reproducir video resumen de eCOM 2026"
-                >
-                  <span className="ent-play-orb" aria-hidden="true">
-                    <PlayTriangleIcon />
-                  </span>
-                  <span className="ent-placeholder-label">
-                    Espacio para el video o GIF del evento pasado
-                  </span>
-                  <span className="ent-placeholder-sub">
-                    Toca aquí para ver el resumen oficial de eCOM 2026
-                  </span>
-                </button>
-              )}
+              <video
+                className="ent-recap-video"
+                src={recapGifVideo}
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="metadata"
+                aria-label="Así se vivió eCOM 2026"
+              />
             </div>
           </div>
         </section>
