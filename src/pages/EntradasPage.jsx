@@ -4,8 +4,9 @@ import { EcomLogo } from '../components/EcomLogo'
 import { PlasmaBackdrop } from '../components/PlasmaBackdrop'
 import './EntradasPage.css'
 
-// URL opcional del video de venta (Vimeo o YouTube embed). Si está vacía se muestra el espacio reservado.
-const SALES_VIDEO_EMBED_URL = ''
+// Video provisional del VSL de entradas (Vimeo 1257398166). Reemplazar por el VSL definitivo cuando esté listo.
+const SALES_VIDEO_EMBED_URL =
+  'https://player.vimeo.com/video/1257398166?playsinline=1&title=0&byline=0&portrait=0&badge=0&dnt=1&color=9333ea'
 
 // Enlaces opcionales de pasarela de pago por tipo de entrada.
 // Si alguno queda vacío, el botón "COMPRAR" abre el modal de reserva con el resumen de la entrada.
@@ -415,13 +416,14 @@ export default function EntradasPage() {
               </span>
             </h1>
 
-            {/* Espacio para el video de venta */}
-            <div className="ent-media-stage ent-sales-video">
+            {/* Video de venta (provisional) */}
+            <div className={`ent-media-stage ent-sales-video ${SALES_VIDEO_EMBED_URL ? 'has-video' : ''}`}>
               {SALES_VIDEO_EMBED_URL ? (
                 <iframe
                   src={SALES_VIDEO_EMBED_URL}
                   title="Video de presentación eCOM® 2027"
-                  allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media"
+                  allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+                  referrerPolicy="strict-origin-when-cross-origin"
                   allowFullScreen
                 />
               ) : (

@@ -258,6 +258,12 @@
     0 24px 56px rgba(4, 1, 12, 0.68);
 }
 
+.ent-media-stage.has-video {
+  border-style: solid;
+  border-color: rgba(216, 180, 254, 0.4);
+  background: #080212;
+}
+
 .ent-media-stage iframe {
   position: absolute;
   inset: 0;
