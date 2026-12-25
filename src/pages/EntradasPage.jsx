@@ -389,33 +389,17 @@ export default function EntradasPage() {
     <div className="ent-page" ref={rootRef}>
       <PlasmaBackdrop stage="intro" />
 
-      {/* Navegación superior sticky */}
-      <header className="ent-header">
-        <div className="ent-container ent-header-inner">
-          <a href="#inicio" className="ent-brand" aria-label="eCOM® 2027 — Inicio">
-            <EcomLogo className="ent-brand-logo" />
-          </a>
-          <nav className="ent-nav" aria-label="Secciones">
-            <a href="#ecom-2026">eCOM 2026</a>
-            <a href="#para-ti">Para quién es</a>
-            <a href="#entradas">Entradas</a>
-            <a href="#comparativa">Beneficios</a>
-            <a href="#faq">FAQ</a>
-            <a href="#entradas" className="primary-glow-btn btn-compact ent-nav-cta">
-              <span className="btn-sheen" aria-hidden="true" />
-              <span>Comprar entradas</span>
-            </a>
-          </nav>
-        </div>
-      </header>
-
       <main className="ent-main">
         {/* 1. HERO + VIDEO DE VENTA + CTA + DÓNDE / CUÁNDO */}
         <section id="inicio" className="ent-section ent-hero" aria-labelledby="ent-hero-title">
           <div className="ent-container ent-hero-inner">
+            <a href="/" className="ent-hero-brand" aria-label="eCOM® 2027">
+              <EcomLogo className="ent-hero-logo" />
+            </a>
+
             <div className="status-pill ent-pill">
               <span className="status-dot" aria-hidden="true" />
-              <span>ECOM® 2027 · ETAPA FUNDADORES</span>
+              <span>EDICIÓN 2027 · ETAPA FUNDADORES</span>
             </div>
 
             <h1 id="ent-hero-title" className="ent-hero-title">

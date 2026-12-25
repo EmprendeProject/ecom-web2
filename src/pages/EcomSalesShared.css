@@ -99,14 +99,10 @@
 .es-brand {
   display: inline-flex;
   align-items: center;
-  padding: 6px 12px;
-  border-radius: 10px;
-  border: 1px solid rgba(216, 180, 254, 0.22);
-  background: rgba(20, 7, 44, 0.55);
 }
 
 .es-brand-logo {
-  height: 20px;
+  height: 24px;
   width: auto;
 }
 
@@ -1167,11 +1163,20 @@
 .es-footer {
   position: relative;
   z-index: 2;
-  padding: 28px 20px 40px;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 32px 20px 44px;
   border-top: 1px solid rgba(216, 180, 254, 0.12);
   text-align: center;
   font-size: 0.76rem;
   color: var(--es-muted);
+}
+
+.es-footer-logo {
+  height: 22px;
+  width: auto;
+  opacity: 0.92;
 }
 
 /* ---------- Reveal al scroll ---------- */

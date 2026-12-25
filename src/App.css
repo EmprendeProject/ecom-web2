@@ -623,6 +623,12 @@
   margin-bottom: clamp(0.8rem, 1.8vh, 1.25rem);
 }
 
+.ecom-logo-svg {
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 0 12px rgba(168, 85, 247, 0.35));
+}
+
 .intro-logo {
   width: clamp(190px, 34vw, 290px);
   height: auto;
@@ -630,45 +636,28 @@
   filter: drop-shadow(0 8px 34px rgba(147, 51, 234, 0.62));
 }
 
-/* Glyph-by-glyph metallic logo reveal */
-.ecom-logo-svg.is-animated .logo-glyph {
+/* Official logo entrance animation */
+.ecom-logo-svg.is-animated {
   opacity: 0;
-  transform-box: fill-box;
   transform-origin: center;
-  animation: glyphReveal 680ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.ecom-logo-svg.is-animated .glyph-e {
-  animation-delay: 180ms;
-}
-.ecom-logo-svg.is-animated .glyph-c {
-  animation-delay: 360ms;
-}
-.ecom-logo-svg.is-animated .glyph-o {
-  animation-delay: 500ms;
-}
-.ecom-logo-svg.is-animated .glyph-m {
-  animation-delay: 640ms;
-}
-.ecom-logo-svg.is-animated .glyph-reg {
-  animation-delay: 820ms;
+  animation: glyphReveal 780ms cubic-bezier(0.22, 1, 0.36, 1) 160ms forwards;
 }
 
 @keyframes glyphReveal {
   0% {
     opacity: 0;
-    transform: translateY(14px) scale(0.84);
-    filter: brightness(2.4);
+    transform: translateY(14px) scale(0.88);
+    filter: brightness(2.2) drop-shadow(0 0 28px rgba(192, 132, 252, 0.9));
   }
   65% {
     opacity: 1;
-    transform: translateY(-2px) scale(1.03);
-    filter: brightness(1.35);
+    transform: translateY(-2px) scale(1.02);
+    filter: brightness(1.25) drop-shadow(0 8px 36px rgba(168, 85, 247, 0.78));
   }
   100% {
     opacity: 1;
     transform: translateY(0) scale(1);
-    filter: brightness(1);
+    filter: brightness(1) drop-shadow(0 8px 34px rgba(147, 51, 234, 0.62));
   }
 }
 
@@ -2126,7 +2115,7 @@
   .intro-reveal-block,
   .scarcity-pulse,
   .scarcity-meter-fill,
-  .ecom-logo-svg.is-animated .logo-glyph {
+  .ecom-logo-svg.is-animated {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;

@@ -774,7 +774,8 @@ export default function StandPage() {
       </main>
 
       <footer className="es-footer">
-        ECOM 2027 · 24, 25 y 26 de septiembre · C.C. Líder, Caracas · Precios sujetos a cambios
+        <EcomLogo className="es-footer-logo" />
+        <p>ECOM 2027 · 24, 25 y 26 de septiembre · C.C. Líder, Caracas · Precios sujetos a cambios</p>
       </footer>
     </div>
   )
